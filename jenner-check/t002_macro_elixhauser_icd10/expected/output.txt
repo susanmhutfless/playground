@@ -1,0 +1,30 @@
+                                                   The Jenner System               18:10 Tuesday, December 1, 2026     1
+
+                                                                         ELX_    ELX_    ELX_    ELX_
+                                                                 TOT_    GRP_    GRP_    GRP_    GRP_
+                   id    diag01    diag02    diag03    diag04     GRP      1       2      19      31
+
+                    1    I500       E119                           2       1       0       0       0
+                    2    I110       N189      E785                 3       1       0       0       0
+                    3    I48        I10                            2       0       1       0       0
+                    4    C189       C787      E669      F329       4       0       0       1       1
+                    5    R000       F101      J449                 3       0       1       0       0
+                    6    K7469      D509                           2       0       0       0       0
+                    7    B20        R634                           2       0       0       0       0
+                    8    I10                                       1       0       0       0       0
+
+                                             Elixhauser Comorbidity Groups         18:10 Tuesday, December 1, 2026     2
+
+                                                 Using ICD-10-CA Coding
+
+                                                   The FREQ Procedure
+
+                                           Total Elixhauser Groups per record
+
+                                                                  Cumulative    Cumulative
+                              TOT_GRP    Frequency     Percent     Frequency      Percent
+                              ------------------------------------------------------------
+                                    1           1       12.50             1        12.50
+                                    2           4       50.00             5        62.50
+                                    3           2       25.00             7        87.50
+                                    4           1       12.50             8       100.00

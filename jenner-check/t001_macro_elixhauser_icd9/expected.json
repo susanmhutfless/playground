@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-01T18:10:10.006801Z",
+  "_captured_run_id": "r_c0b286ce598a4383b203682073c1416e",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "The data set WORK.GI_ENDO_COHORT_SASD_FL2014_ELX has 8 observations and 44 variables.",
+    "PROC PRINT completed: 8 observations printed, 10 variables"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

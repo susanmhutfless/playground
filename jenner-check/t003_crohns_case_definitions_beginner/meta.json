@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_crohns_case_definitions_beginner",
+  "source_file": "crohns/code/sas/Beginner/case_definitions_crohns_beginner.sas",
+  "source_blob_sha": "d7759ec60be2c62dbf836bb953524d525c5a1b79",
+  "source_commit": "1ab61d1bdbc42d39376367f74ad7253f607efe9a",
+  "notes": "Primary beginner script; libname synth repointed to the run directory, CMS SynPUF inputs replaced by small mock tables built in autoexec.sas, and the commented-out antibiotics %counts call wrapped in a block comment so it stays disabled."
+}
