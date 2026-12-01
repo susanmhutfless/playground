@@ -1,0 +1,28 @@
+                                                   The Jenner System               18:10 Tuesday, December 1, 2026     1
+
+                                                                       ELX_    ELX_    ELX_    ELX_
+                           proc_    proc_    proc_    proc_    TOT_    GRP_    GRP_    GRP_    GRP_
+                     id     dx1      dx2      dx3      dx4      GRP      1       7      12      19
+
+                      1    4280     25000                        2       1       0       0       0
+                      2    40291    5859     2724                3       1       1       0       0
+                      3    V4501    4019                         2       0       0       0       0
+                      4    1510     1970     2780      311       4       0       0       0       1
+                      5    7850     3051     29630               2       0       0       0       0
+                      6    5718     2859                         1       0       0       0       0
+                      7    4019                                  1       0       0       0       0
+                      8    042      7994                         2       0       0       0       0
+
+                                                   The Jenner System               18:10 Tuesday, December 1, 2026     2
+
+                                                   The FREQ Procedure
+
+                                           Total Elixhauser Groups per record
+
+                                                                  Cumulative    Cumulative
+                              TOT_GRP    Frequency     Percent     Frequency      Percent
+                              ------------------------------------------------------------
+                                    1           2       25.00             2        25.00
+                                    2           4       50.00             6        75.00
+                                    3           1       12.50             7        87.50
+                                    4           1       12.50             8       100.00

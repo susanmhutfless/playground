@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-01T18:10:12.824806Z",
+  "_captured_run_id": "r_d7e5e79d95224575b731f00b2c1b54d5",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "The data set WORK.CDUC has 9 observations and 26 variables.",
+    "The data set WORK.CDUC2 has 9 observations and 34 variables.",
+    "The data set WORK.HERRINTON2007 has 3 observations and 37 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

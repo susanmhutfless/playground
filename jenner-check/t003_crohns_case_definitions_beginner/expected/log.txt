@@ -1,0 +1,1416 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* Mock stand-in for the CMS SynPUF files the script reads from the synth library. */
+4          libname synth ".";
+NOTE: Library SYNTH assigned path=..
+5
+6          data synth.carrier_sample_1a;
+7            length desynpuf_id $5 clm_id $8 icd9_dgns_cd_1-icd9_dgns_cd_10 $5;
+8            format clm_from_dt clm_thru_dt date9.;
+9            informat clm_from_dt clm_thru_dt yymmdd10.;
+10           input desynpuf_id clm_id clm_from_dt clm_thru_dt icd9_dgns_cd_1-icd9_dgns_cd_3;
+11           datalines;
+26         ;
+27         run;
+NOTE: DATA SYNTH.CARRIER_SAMPLE_1A
+
+NOTE: Variable icd9_dgns_cd_4 is uninitialized.
+NOTE: Variable icd9_dgns_cd_5 is uninitialized.
+NOTE: Variable icd9_dgns_cd_6 is uninitialized.
+NOTE: Variable icd9_dgns_cd_7 is uninitialized.
+NOTE: Variable icd9_dgns_cd_8 is uninitialized.
+NOTE: Variable icd9_dgns_cd_9 is uninitialized.
+NOTE: Variable icd9_dgns_cd_10 is uninitialized.
+NOTE: Processing inline DATALINES (14 lines)
+
+NOTE: The data set SYNTH.CARRIER_SAMPLE_1A has 14 observations and 14 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+28
+29         data synth.carrier_sample_1b;
+30           length desynpuf_id $5 clm_id $8 icd9_dgns_cd_1-icd9_dgns_cd_10 $5;
+31           format clm_from_dt clm_thru_dt date9.;
+32           informat clm_from_dt clm_thru_dt yymmdd10.;
+33           input desynpuf_id clm_id clm_from_dt clm_thru_dt icd9_dgns_cd_1-icd9_dgns_cd_3;
+34           datalines;
+45         ;
+46         run;
+NOTE: DATA SYNTH.CARRIER_SAMPLE_1B
+
+NOTE: Variable icd9_dgns_cd_4 is uninitialized.
+NOTE: Variable icd9_dgns_cd_5 is uninitialized.
+NOTE: Variable icd9_dgns_cd_6 is uninitialized.
+NOTE: Variable icd9_dgns_cd_7 is uninitialized.
+NOTE: Variable icd9_dgns_cd_8 is uninitialized.
+NOTE: Variable icd9_dgns_cd_9 is uninitialized.
+NOTE: Variable icd9_dgns_cd_10 is uninitialized.
+NOTE: Processing inline DATALINES (10 lines)
+
+NOTE: The data set SYNTH.CARRIER_SAMPLE_1B has 10 observations and 14 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+47
+48         data synth.inpatient_sample_1;
+49           length desynpuf_id $5 clm_id $8 icd9_dgns_cd_1-icd9_dgns_cd_10 $5;
+50           format clm_from_dt clm_thru_dt date9.;
+51           informat clm_from_dt clm_thru_dt yymmdd10.;
+52           length hcpcs_cd_1-hcpcs_cd_45 $5;
+53           input desynpuf_id clm_id clm_from_dt clm_thru_dt icd9_dgns_cd_1-icd9_dgns_cd_3;
+54           datalines;
+63         ;
+64         run;
+NOTE: DATA SYNTH.INPATIENT_SAMPLE_1
+
+NOTE: Variable icd9_dgns_cd_4 is uninitialized.
+NOTE: Variable icd9_dgns_cd_5 is uninitialized.
+NOTE: Variable icd9_dgns_cd_6 is uninitialized.
+NOTE: Variable icd9_dgns_cd_7 is uninitialized.
+NOTE: Variable icd9_dgns_cd_8 is uninitialized.
+NOTE: Variable icd9_dgns_cd_9 is uninitialized.
+NOTE: Variable icd9_dgns_cd_10 is uninitialized.
+NOTE: Variable hcpcs_cd_1 is uninitialized.
+NOTE: Variable hcpcs_cd_2 is uninitialized.
+NOTE: Variable hcpcs_cd_3 is uninitialized.
+NOTE: Variable hcpcs_cd_4 is uninitialized.
+NOTE: Variable hcpcs_cd_5 is uninitialized.
+NOTE: Variable hcpcs_cd_6 is uninitialized.
+NOTE: Variable hcpcs_cd_7 is uninitialized.
+NOTE: Variable hcpcs_cd_8 is uninitialized.
+NOTE: Variable hcpcs_cd_9 is uninitialized.
+NOTE: Variable hcpcs_cd_10 is uninitialized.
+NOTE: Variable hcpcs_cd_11 is uninitialized.
+NOTE: Variable hcpcs_cd_12 is uninitialized.
+NOTE: Variable hcpcs_cd_13 is uninitialized.
+NOTE: Variable hcpcs_cd_14 is uninitialized.
+NOTE: Variable hcpcs_cd_15 is uninitialized.
+NOTE: Variable hcpcs_cd_16 is uninitialized.
+NOTE: Variable hcpcs_cd_17 is uninitialized.
+NOTE: Variable hcpcs_cd_18 is uninitialized.
+NOTE: Variable hcpcs_cd_19 is uninitialized.
+NOTE: Variable hcpcs_cd_20 is uninitialized.
+NOTE: Variable hcpcs_cd_21 is uninitialized.
+NOTE: Variable hcpcs_cd_22 is uninitialized.
+NOTE: Variable hcpcs_cd_23 is uninitialized.
+NOTE: Variable hcpcs_cd_24 is uninitialized.
+NOTE: Variable hcpcs_cd_25 is uninitialized.
+NOTE: Variable hcpcs_cd_26 is uninitialized.
+NOTE: Variable hcpcs_cd_27 is uninitialized.
+NOTE: Variable hcpcs_cd_28 is uninitialized.
+NOTE: Variable hcpcs_cd_29 is uninitialized.
+NOTE: Variable hcpcs_cd_30 is uninitialized.
+NOTE: Variable hcpcs_cd_31 is uninitialized.
+NOTE: Variable hcpcs_cd_32 is uninitialized.
+NOTE: Variable hcpcs_cd_33 is uninitialized.
+NOTE: Variable hcpcs_cd_34 is uninitialized.
+NOTE: Variable hcpcs_cd_35 is uninitialized.
+NOTE: Variable hcpcs_cd_36 is uninitialized.
+NOTE: Variable hcpcs_cd_37 is uninitialized.
+NOTE: Variable hcpcs_cd_38 is uninitialized.
+NOTE: Variable hcpcs_cd_39 is uninitialized.
+NOTE: Variable hcpcs_cd_40 is uninitialized.
+NOTE: Variable hcpcs_cd_41 is uninitialized.
+NOTE: Variable hcpcs_cd_42 is uninitialized.
+NOTE: Variable hcpcs_cd_43 is uninitialized.
+NOTE: Variable hcpcs_cd_44 is uninitialized.
+NOTE: Variable hcpcs_cd_45 is uninitialized.
+NOTE: Processing inline DATALINES (8 lines)
+
+NOTE: The data set SYNTH.INPATIENT_SAMPLE_1 has 8 observations and 59 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+65
+66         data synth.outpatient_sample_1;
+67           length desynpuf_id $5 clm_id $8 icd9_dgns_cd_1-icd9_dgns_cd_10 $5;
+68           format clm_from_dt clm_thru_dt date9.;
+69           informat clm_from_dt clm_thru_dt yymmdd10.;
+70           input desynpuf_id clm_id clm_from_dt clm_thru_dt icd9_dgns_cd_1-icd9_dgns_cd_3;
+71           datalines;
+84         ;
+85         run;
+NOTE: DATA SYNTH.OUTPATIENT_SAMPLE_1
+
+NOTE: Variable icd9_dgns_cd_4 is uninitialized.
+NOTE: Variable icd9_dgns_cd_5 is uninitialized.
+NOTE: Variable icd9_dgns_cd_6 is uninitialized.
+NOTE: Variable icd9_dgns_cd_7 is uninitialized.
+NOTE: Variable icd9_dgns_cd_8 is uninitialized.
+NOTE: Variable icd9_dgns_cd_9 is uninitialized.
+NOTE: Variable icd9_dgns_cd_10 is uninitialized.
+NOTE: Processing inline DATALINES (12 lines)
+
+NOTE: The data set SYNTH.OUTPATIENT_SAMPLE_1 has 12 observations and 14 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+86
+87         data synth.beneficiary2008_sample_1;
+88           length desynpuf_id $5;
+89           format bene_birth_dt bene_death_dt date9.;
+90           informat bene_birth_dt bene_death_dt yymmdd10.;
+91           input desynpuf_id bene_birth_dt bene_death_dt bene_race_cd bene_sex_ident_cd;
+92           datalines;
+104        ;
+105        run;
+NOTE: DATA SYNTH.BENEFICIARY2008_SAMPLE_1
+
+NOTE: Processing inline DATALINES (11 lines)
+
+NOTE: The data set SYNTH.BENEFICIARY2008_SAMPLE_1 has 11 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+106
+107        data synth.beneficiary2009_sample_1;
+108          length desynpuf_id $5;
+109          format bene_birth_dt bene_death_dt date9.;
+110          informat bene_birth_dt bene_death_dt yymmdd10.;
+111          input desynpuf_id bene_birth_dt bene_death_dt bene_race_cd bene_sex_ident_cd;
+112          datalines;
+125        ;
+126        run;
+NOTE: DATA SYNTH.BENEFICIARY2009_SAMPLE_1
+
+NOTE: Processing inline DATALINES (12 lines)
+
+NOTE: The data set SYNTH.BENEFICIARY2009_SAMPLE_1 has 12 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+127
+128        data synth.beneficiary2010_sample_1;
+129          length desynpuf_id $5;
+130          format bene_birth_dt bene_death_dt date9.;
+131          informat bene_birth_dt bene_death_dt yymmdd10.;
+132          input desynpuf_id bene_birth_dt bene_death_dt bene_race_cd bene_sex_ident_cd;
+133          datalines;
+146        ;
+147        run;
+NOTE: DATA SYNTH.BENEFICIARY2010_SAMPLE_1
+
+NOTE: Processing inline DATALINES (12 lines)
+
+NOTE: The data set SYNTH.BENEFICIARY2010_SAMPLE_1 has 12 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+148
+149        data synth.ndc_product;
+150          length productid $4 nonproprietaryname proprietaryname $40 pharm_classes $100;
+151          infile datalines dlm='|' dsd;
+152          input productid nonproprietaryname proprietaryname pharm_classes;
+153          datalines;
+162        ;
+163        run;
+NOTE: DATA SYNTH.NDC_PRODUCT
+
+NOTE: Processing inline DATALINES (8 lines)
+
+NOTE: The data set SYNTH.NDC_PRODUCT has 8 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+164
+165        data synth.ndc_package;
+166          length productid $4 ndcpackagecode $13;
+167          input productid ndcpackagecode;
+168          datalines;
+177        ;
+178        run;
+NOTE: DATA SYNTH.NDC_PACKAGE
+
+NOTE: Processing inline DATALINES (8 lines)
+
+NOTE: The data set SYNTH.NDC_PACKAGE has 8 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+179
+180        data synth.prescription_sample_1;
+181          length desynpuf_id $5 prod_srvc_id $11;
+182          format srvc_dt date9.;
+183          informat srvc_dt yymmdd10.;
+184          input desynpuf_id srvc_dt prod_srvc_id;
+185          datalines;
+210        ;
+211        run;
+NOTE: DATA SYNTH.PRESCRIPTION_SAMPLE_1
+
+NOTE: Processing inline DATALINES (24 lines)
+
+NOTE: The data set SYNTH.PRESCRIPTION_SAMPLE_1 has 24 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+212
+213
+214
+215
+216        /********************************************************************
+217        	* Job Name: jhu_case_definitions_crohns_beginner.sas
+218        	* Job Desc: Identify Crohn's disease cases using claims data
+219        	* See corresponding manuscript (Table 2): ENTER WHEN READY OK
+220        	********************************************************************/
+221
+222        	/********************************************************************
+223        	* INSTRUCTIONS:
+224        	* This program uses publicly available CMS synthetic data to
+225        	* illustrate how one can identify the number of cases of
+226        	* Crohn's disease using all of the case definitions associated
+227        	* with validation studies in the literature through MONTH 2020.
+228        	* You can also run the program on any claims data set that uses
+229        	* ICD coding by modifying the variable names to match your dataset.
+230
+231        	* You can download the CMS synthetic data and codebooks at
+232        	* https://www.cms.gov/Research-Statistics-Data-and-Systems/Downloadable-Public-Use-Files/SynPUFs/index.html
+233        	* https://www.cms.gov/Research-Statistics-Data-and-Systems/Downloadable-Public-Use-Files/SynPUFs/DESample01
+234        	* We have also downloaded the .SAS and .CSV files here:
+235        	* https://livejohnshopkins-my.sharepoint.com/:f:/g/personal/shutfle1_jh_edu/En0Ka4-okBFKm-lFa3ck-OMBlPbAu_Nrps7ZyfXdPnDGbw
+236
+237
+238        	* This program is divided into parts that you run sequentially.
+239        	* If you have your own dataset AND you understand SAS, you can start at Part 2.
+240
+241        	* Part 1: Set up the CMS synthetic datasets
+242
+243        	* Part 2: Insert %let statements for use on any dataset configured like
+244                  	the CMS Synthetic datasets created in Part 1. At the end of Part 2,
+245        	  	you will have a 1 record per person analytic file.
+246
+247        	* Part 3: This program creates case definitions for Crohn's disease
+248        		based on the literature as published in our manuscript (line 6).
+249        		This part of the code makes a table for each case definition.
+250        		You can compare the number of patients identified from your
+251        	        cohort using each validated case definition.
+252        	* NOTE:   The program assumes that you are using the correct
+253        	*         types of datsets (inpatient/outpatient) based on the
+254        	*         characteristics of the cohort used to calculate the
+255        	*         diagnostic accuracy in each validation study.
+256        	*         We have added these characteristics to the output,
+257        	*         but it is up to the user to confirm that they are
+258        	*         using the validated definition appropriately.
+259
+260        	*********************************************************************/
+261
+262        	/********************************************************************
+263        	* Need Help with SAS?
+264        	* If you have questions about using SAS or its syntax, we suggest:
+265        	*    https://www.sas.com/en_us/learn/academic-programs/resources/free-sas-e-learning.html
+266        	*    https://stats.idre.ucla.edu/sas/
+267        	*    https://www.lexjansen.com/
+268        	* Ask questions in the SAS community: https://communities.sas.com/
+269        	*   Before posting a new question in the SAS community, take a look
+270        	*	if someone has already asked/answer your questions
+271        	*	& at how others ask questions before posting your own (do not screenshot,
+272        	* 	whatever you post should be copy-paste-able!)
+273        	* This program was created in SAS Enterprise. SAS 9.4 is known to have
+274        		difficulties with the death dates.  Use Enterprise if possible.
+275        	********************************************************************/
+276
+277        	/*** part 1 section - BEG -- START ***/
+278        	/*** part 1 section - BEG -- START ***/
+279        	/*** part 1 section - BEG -- START ***/
+280        /****Part 1: Set up CMS Synthetic data***/
+281
+282        /* Identify where you downloaded synthetic data onto your machine  */
+283        /** You need to EDIT the information inside the quotes!!!!!!!!!!**/
+284        libname synth ".";
+NOTE: Library SYNTH assigned path=..
+285        run;
+286
+287        /* First you need to examine your datasets.  Read the codebook then examine your SAS files.
+288        	Identify variables (proc contents), look at data directly (proc print),
+289        	examine uniqely identified variables (proc sort no dupkey),
+290        	look at missing numeric variables (proc means nmiss).
+291        	These steps should be done for all datasets at the start of every project.
+292        	Here we give an example of checking one of the datasets used to set up the synthetic data */
+293        /* If you don't understand, you should review the SAS resources */
+294
+295        proc contents data=synth.carrier_sample_1a;
+296        run;
+NOTE: PROC CONTENTS data=SYNTH.CARRIER_SAMPLE_1A
+
+297        proc print data=synth.carrier_sample_1a (obs=20);
+298        run;
+NOTE: PROC PRINT data=SYNTH.CARRIER_SAMPLE_1A
+
+NOTE: PROC PRINT completed: 14 observations printed, 14 variables
+
+NOTE: There were 14 observations read from the data set SYNTH.CARRIER_SAMPLE_1A.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+299        /**Check for duplicates in the datasets **/
+300        proc sort data=synth.carrier_sample_1a NODUPKEY out= work.try dupout=dupes;
+301        by desynpuf_id clm_id clm_thru_dt;
+302        run;
+NOTE: PROC SORT data=SYNTH.CARRIER_SAMPLE_1A
+
+NOTE: There were 14 observations read from the data set SYNTH.CARRIER_SAMPLE_1A.
+NOTE: 0 observations with duplicate key values were deleted.
+NOTE: The data set WORK.TRY has 14 observations and 14 variables.
+NOTE: PROC SORT statement used.
+303        proc means nmiss data=synth.carrier_sample_1a; run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+304
+305
+306        /*We are going to read in the claims, enrollment and medications files
+307        	--these are all of the files we will need for our analysis**/
+308
+309        /* Concatenate (make 1 dataset) of all claims files:
+310        	carrier, inpatient, and outpatient datasets */
+311        /* note the obs----this limits a dataset to the number of observations specified--do this to make a program run
+312        			faster while you are testing it--remember to remove the obs limit for final */
+313        data work.diag;
+314        set
+315        synth.carrier_sample_1a /*(obs=200000)*/
+316        synth.carrier_sample_1b /*(obs=200000)*/
+317        synth.inpatient_sample_1 (drop = HCPCS_CD_14 - HCPCS_CD_44)
+318        synth.outpatient_sample_1;
+319        run;
+NOTE: DATA WORK.DIAG
+
+
+NOTE: There were 14 observations read from the data set SYNTH.CARRIER_SAMPLE_1A.
+NOTE: There were 10 observations read from the data set SYNTH.CARRIER_SAMPLE_1B.
+NOTE: There were 8 observations read from the data set SYNTH.INPATIENT_SAMPLE_1.
+NOTE: There were 12 observations read from the data set SYNTH.OUTPATIENT_SAMPLE_1.
+NOTE: The data set WORK.DIAG has 44 observations and 28 variables.
+NOTE: DATA elapsed:
+  wall  0.01 seconds
+  cpu   0.01 seconds
+320
+321        data claims;
+322            set work.diag;
+323        /*Look at the year part of the claim date, year4 is a special format for the cms synthetic data*/
+324            year = put(CLM_FROM_DT,year4.);
+325            /* make a few fake ICD-10 codes for CD and UC so we can check the ICD 10 code since the dataset is 2008-2010 pre icd-10 */
+326            if substr(icd9_dgns_cd_1,1,3)='250' then icd10_dgns_cd_1='K500';
+327            if substr(icd9_dgns_cd_2,1,3)='250' then icd10_dgns_cd_2='K500';
+328        	if substr(icd9_dgns_cd_3,1,3)='250' then icd10_dgns_cd_3='K500';
+329        	if substr(icd9_dgns_cd_4,1,3)='250' then icd10_dgns_cd_4='K500';
+330        	if substr(icd9_dgns_cd_5,1,3)='250' then icd10_dgns_cd_5='K500';
+331        	if substr(icd9_dgns_cd_6,1,3)='250' then icd10_dgns_cd_6='K500';
+332        	if substr(icd9_dgns_cd_7,1,3)='250' then icd10_dgns_cd_7='K500';
+333        	if substr(icd9_dgns_cd_8,1,3)='250' then icd10_dgns_cd_8='K500';
+334        	if substr(icd9_dgns_cd_9,1,3)='250' then icd10_dgns_cd_9='K500';
+335        	if substr(icd9_dgns_cd_10,1,3)='250' then icd10_dgns_cd_10='K500';
+336
+337            if icd9_dgns_cd_1='4019' then icd10_dgns_cd_1='K510';
+338            if icd9_dgns_cd_2='4019' then icd10_dgns_cd_2='K510';
+339        	if icd9_dgns_cd_3='4019' then icd10_dgns_cd_3='K510';
+340        	if icd9_dgns_cd_4='4019' then icd10_dgns_cd_4='K510';
+341        	if icd9_dgns_cd_5='4019' then icd10_dgns_cd_5='K510';
+342        	if icd9_dgns_cd_6='4019' then icd10_dgns_cd_6='K510';
+343        	if icd9_dgns_cd_7='4019' then icd10_dgns_cd_7='K510';
+344        	if icd9_dgns_cd_8='4019' then icd10_dgns_cd_8='K510';
+345        	if icd9_dgns_cd_9='4019' then icd10_dgns_cd_9='K510';
+346        	if icd9_dgns_cd_10='4019' then icd10_dgns_cd_10='K510';
+347        run;
+NOTE: DATA WORK.CLAIMS
+
+
+NOTE: There were 44 observations read from the data set WORK.DIAG.
+NOTE: The data set WORK.CLAIMS has 44 observations and 39 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+348        proc freq data=claims;
+349        table year;
+350        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+351        proc freq data=claims order= freq;
+352        table icd9_dgns_cd_1 icd10_dgns_cd_1;
+353        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+354
+355        /*Now read in the enrollment file and make it into a 1 record per person file*/
+356        /*Use a macro to bring in the enrollment info.  Macros are useful when you are going
+357        	to do the same thing to 2 datasets with similar setup--like our situation
+358        	where enrollment info looks the same for each calendar year**/
+359        /* Why do you we need enrollment info?
+360        	   Some case definitions take into account time under follow-up
+361        	   before and after Crohn's disease diagnosis.  We will make Medicare
+362        	   coverage start and end variables from the beneficiary
+363        	   summary enrollment file. The beneficiary summary data is 1 record
+364        	   per person and a person contributes to each year that
+365        	   they were a Medicare beneficiary.  So we are going to make
+366        	   a Medicare coverage start and end variable for the
+367        	   entire 2008-2010 period in a 1 record per person dataset to
+368        	   merge with claims.
+369        	*/
+370
+371        	%macro mbsf(in=, out=, covstart1=, covstart2=);
+372
+373        	data &out (keep=  desynpuf_id
+374        	                  bene_birth_dt
+375        					  bene_death_dt
+376        	                  bene_race_cd
+377        	                  bene_sex_ident_cd
+378        	                  &covstart1);
+379        	set &in;
+380        	&covstart1=&covstart2; *covstart1 is the variable name, covstart2 is the date that we are assigning to start of coverage;
+381        	format &covstart1 date9.;
+382        	run;
+383
+384        	proc sort data=&out nodupkey;
+385        	by desynpuf_id;
+386        	run;
+387        	%mend; *every macro must have a mend, then the statements below to call the macro with the variables you want;
+388        	%mbsf(in=synth.beneficiary2008_sample_1, out=bene2008, covstart1=covstart2008, covstart2='01jan2008'd);
+NOTE: DATA WORK.BENE2008
+
+
+NOTE: There were 11 observations read from the data set SYNTH.BENEFICIARY2008_SAMPLE_1.
+NOTE: The data set WORK.BENE2008 has 11 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC SORT data=WORK.BENE2008
+
+NOTE: There were 11 observations read from the data set WORK.BENE2008.
+NOTE: 0 observations with duplicate key values were deleted.
+NOTE: The data set WORK.BENE2008 has 11 observations and 6 variables.
+NOTE: PROC SORT statement used.
+389        	%mbsf(in=synth.beneficiary2009_sample_1, out=bene2009, covstart1=covstart2009, covstart2='01jan2009'd);
+NOTE: DATA WORK.BENE2009
+
+
+NOTE: There were 12 observations read from the data set SYNTH.BENEFICIARY2009_SAMPLE_1.
+NOTE: The data set WORK.BENE2009 has 12 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC SORT data=WORK.BENE2009
+
+NOTE: There were 12 observations read from the data set WORK.BENE2009.
+NOTE: 0 observations with duplicate key values were deleted.
+NOTE: The data set WORK.BENE2009 has 12 observations and 6 variables.
+NOTE: PROC SORT statement used.
+390        	%mbsf(in=synth.beneficiary2010_sample_1, out=bene2010, covstart1=covstart2010, covstart2='01jan2010'd);
+NOTE: DATA WORK.BENE2010
+
+
+NOTE: There were 12 observations read from the data set SYNTH.BENEFICIARY2010_SAMPLE_1.
+NOTE: The data set WORK.BENE2010 has 12 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC SORT data=WORK.BENE2010
+
+NOTE: There were 12 observations read from the data set WORK.BENE2010.
+NOTE: 0 observations with duplicate key values were deleted.
+NOTE: The data set WORK.BENE2010 has 12 observations and 6 variables.
+NOTE: PROC SORT statement used.
+391
+392        	/*look at dataset before and after to check if did what you wanted it to*/
+393        	proc print data=synth.beneficiary2008_sample_1 (obs=10); where bene_death_dt ne .; run;
+NOTE: PROC PRINT data=SYNTH.BENEFICIARY2008_SAMPLE_1
+
+NOTE: PROC PRINT completed: 1 observations printed, 5 variables
+
+NOTE: There were 1 observations read from the data set SYNTH.BENEFICIARY2008_SAMPLE_1.
+      WHERE bene_death_dt not = .;
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+394        	proc print data=bene2008 (obs=10); where bene_death_dt ne .; run;
+NOTE: PROC PRINT data=WORK.BENE2008
+
+NOTE: PROC PRINT completed: 1 observations printed, 6 variables
+
+NOTE: There were 1 observations read from the data set WORK.BENE2008.
+      WHERE bene_death_dt not = .;
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+395
+396        		/***Make a single 1 record per person file with enrollment info***/
+397        	data mbsf2008_2010
+398        	      (drop = endcohort
+399        	              covstart2008
+400        	              covstart2009
+401        	              covstart2010
+402        	              );
+403        	merge
+404        	bene2008
+405        	bene2009
+406        	bene2010
+407        	;
+408        	by desynpuf_id;
+409        	covstart    = min(covstart2008, covstart2009, covstart2010);
+410        	endcohort   = '31dec2010'd;
+411        	covend      = min(endcohort, bene_death_dt);
+412        	label covstart   = 'beginning of medicare coverage';
+413        	label covend     = 'end of medicare coverage';
+414        	format bene_birth_dt bene_death_dt covstart covend date9.;
+415        	run;
+NOTE: DATA WORK.MBSF2008_2010
+
+
+NOTE: There were 11 observations read from the data set WORK.BENE2008.
+NOTE: There were 12 observations read from the data set WORK.BENE2009.
+NOTE: There were 12 observations read from the data set WORK.BENE2010.
+NOTE: The data set WORK.MBSF2008_2010 has 12 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+416        	proc print data=mbsf2008_2010 (obs=10); where covend ne '31dec2010'd; run;
+NOTE: PROC PRINT data=WORK.MBSF2008_2010
+
+NOTE: PROC PRINT completed: 2 observations printed, 7 variables
+
+NOTE: There were 2 observations read from the data set WORK.MBSF2008_2010.
+      WHERE covend not = '31DEC2010'D;
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+417        	/*confirm there are no duplicates*/
+418        	proc sort data=mbsf2008_2010 nodupkey out=try; by desynpuf_id; run;
+NOTE: PROC SORT data=WORK.MBSF2008_2010
+
+NOTE: There were 12 observations read from the data set WORK.MBSF2008_2010.
+NOTE: 0 observations with duplicate key values were deleted.
+NOTE: The data set WORK.TRY has 12 observations and 7 variables.
+NOTE: PROC SORT statement used.
+419
+420        	/* Medications */
+421        	/* Some case definitions require use of medications */
+422
+423        	/**Download the product and package files from FDA
+424        		https://www.fda.gov/drugs/drug-approvals-and-databases/national-drug-code-directory
+425        		The SAS converted versions of these files are available
+426        			in the public file with the downloaded CMS Synth data.
+427        		Note: The product and package files are updated regularly. This
+428        			study's downloaded files may be out of date**/
+429        	/**Now read in the medications--THIS IS 1 ROW PER ndc**/
+430
+431        	data ndc (keep= ndc nonproprietaryname proprietaryname pharm_classes);
+432        	merge
+433        	synth.ndc_product
+434        	synth.ndc_package
+435        	;
+436        	   by productid;
+437        	   length ndc 8.;
+438        	   ndc_an =compress(ndcpackagecode,"-");
+439        	   ndc    = ndc_an *1;
+440        	   drop ndc_an;
+441        	   nonproprietaryname = upcase(nonproprietaryname);
+442        	   proprietaryname = upcase(proprietaryname);
+443        	   pharm_classes = upcase(pharm_classes);
+444        	run;
+NOTE: DATA WORK.NDC
+
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      439:14
+
+NOTE: There were 8 observations read from the data set SYNTH.NDC_PRODUCT.
+NOTE: There were 8 observations read from the data set SYNTH.NDC_PACKAGE.
+NOTE: The data set WORK.NDC has 8 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+445        proc contents data=ndc; run;
+NOTE: PROC CONTENTS data=WORK.NDC
+
+446        proc freq data=ndc; where nonproprietaryname contains 'MYCIN'; table pharm_classes;run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+447
+448        data pde;
+449        length ndc 8.;
+450        set synth.prescription_sample_1;
+451        ndc=prod_srvc_id*1;
+452        run;
+NOTE: DATA WORK.PDE
+
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      451:5
+
+NOTE: There were 24 observations read from the data set SYNTH.PRESCRIPTION_SAMPLE_1.
+NOTE: The data set WORK.PDE has 24 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+453        proc sort data=pde; by ndc;
+454        proc sort data=ndc; by ndc;
+NOTE: PROC SORT data=WORK.PDE
+
+NOTE: There were 24 observations read from the data set WORK.PDE.
+NOTE: The data set WORK.PDE has 24 observations and 4 variables.
+NOTE: PROC SORT statement used.
+455        run;
+NOTE: PROC SORT data=WORK.NDC
+
+NOTE: There were 8 observations read from the data set WORK.NDC.
+NOTE: The data set WORK.NDC has 8 observations and 4 variables.
+NOTE: PROC SORT statement used.
+456
+457        data pde_ndc;
+458        merge pde (in=a) ndc (in=b);
+459        by ndc;
+460        if a and b;
+461        *label Crohn's drugs of interest;
+462        /*make labels for drugs of interest based on pharm classes*/
+463        		if pharm_classes = "AMINOSALICYLATE [EPC],AMINOSALICYLIC ACIDS [CS]"
+464        			then drug_5asa=1;
+465        		if pharm_classes = "CORTICOSTEROID [EPC],CORTICOSTEROID HORMONE RECEPTOR AGONISTS [MOA]"
+466        			then drug_steroids=1;
+467        	   	if substr(NONPROPRIETARYNAME,1,12) = 'METHOTREXATE' then do;
+468        	   		drug_MTX=1;
+469        			drug_immunomodulator=1;
+470        		end;
+471        	 	if substr(NONPROPRIETARYNAME,1,12) = 'AZATHIOPRINE' then do;
+472        	   		drug_AZA=1;
+473        			drug_immunomodulator=1;
+474        		end;
+475        		if NONPROPRIETARYNAME = 'MERCAPTOPURINE' then do;
+476        	   		drug_6mp=1;
+477        			drug_immunomodulator=1;
+478        		end;
+479        		if NONPROPRIETARYNAME in:('INFLIXIMAB') then do;
+480        	   		drug_inflix=1;
+481        			drug_antiTNF=1;
+482        			drug_biologic=1;
+483        		end;
+484        		if NONPROPRIETARYNAME in:( 'ADALIMUMAB') then do;
+485        	   		drug_ada=1;
+486        			drug_antiTNF=1;
+487        			drug_biologic=1;
+488        		end;
+489        		if NONPROPRIETARYNAME in:( 'CERTOLIZUMAB') then do;
+490        	   		drug_cert=1;
+491        			drug_antiTNF=1;
+492        			drug_biologic=1;
+493        		end;
+494        		if NONPROPRIETARYNAME in:( 'NATALIZUMAB') then do;
+495        	   		drug_natal=1;
+496        			drug_biologic=1;
+497        		end;
+498        		if NONPROPRIETARYNAME in:( 'USTEKINUMAB') then do;
+499        	   		drug_ust=1;
+500        			drug_biologic=1;
+501        		end;
+502        		if NONPROPRIETARYNAME in:( 'VEDOLIZUMAB') then do;
+503        	   		drug_vedo=1;
+504        			drug_biologic=1;
+505        		end;
+506        if drug_5asa=. and drug_steroids=. and drug_immunomodulator=. and drug_biologic=. then delete; *if you want to keep all drugs then star out this step;
+507        run;
+NOTE: DATA WORK.PDE_NDC
+
+
+NOTE: There were 24 observations read from the data set WORK.PDE.
+NOTE: There were 8 observations read from the data set WORK.NDC.
+NOTE: The data set WORK.PDE_NDC has 20 observations and 21 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+508        proc freq data=pde_ndc; table drug: ; run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+509
+510        	/*** part 1 section - END ***/
+511        	/*** part 1 section - END ***/
+512        	/*** part 1 section - END ***/
+513
+514
+515
+516
+517        	/*** part 2 section - BEG - Start ***/
+518        	/*** part 2 section - BEG - Start ***/
+519        	/*** part 2 section - BEG - Start ***/
+520        /*take the datasets that we made/refined above and refmine them further to a 1 record per person analytic file*/
+521        /*If you are not using the CMS synthetic data, set up your variables and variable formatting to match
+522        	your dataset*/
+523
+524
+525        /*merge claims with beneficiary info*/
+526        proc sort data=	claims; by desynpuf_id;
+527        proc sort data= mbsf2008_2010; by desynpuf_id;
+NOTE: PROC SORT data=WORK.CLAIMS
+
+NOTE: There were 44 observations read from the data set WORK.CLAIMS.
+NOTE: The data set WORK.CLAIMS has 44 observations and 39 variables.
+NOTE: PROC SORT statement used.
+528        run;
+NOTE: PROC SORT data=WORK.MBSF2008_2010
+
+NOTE: There were 12 observations read from the data set WORK.MBSF2008_2010.
+NOTE: The data set WORK.MBSF2008_2010 has 12 observations and 7 variables.
+NOTE: PROC SORT statement used.
+529
+530        data claims2;
+531        merge
+532        claims (in=a)
+533        mbsf2008_2010 (in=b);
+534        by desynpuf_id;
+535        if a and b;
+536        run; *the number of rows here should match the rows in claims;
+NOTE: DATA WORK.CLAIMS2
+
+
+NOTE: There were 44 observations read from the data set WORK.CLAIMS.
+NOTE: There were 12 observations read from the data set WORK.MBSF2008_2010.
+NOTE: The data set WORK.CLAIMS2 has 44 observations and 45 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+537
+538
+539        /*identify claims for CD and UC*/
+540        	data crohns_count1 (keep = desynpuf_id
+541        									bene_birth_dt
+542        									bene_sex_ident_cd
+543        									bene_race_cd
+544        									covstart
+545        									covend
+546                                            clm_from_dt
+547                                            uc_9
+548                                            cd_9
+549        									ibd_9
+550                                            uc_10
+551                                            cd_10
+552        									ibd_10
+553                                            );
+554        	set
+555        	claims2;* (obs=20000);
+556        	/* Create year of diagnosis from the claim date,
+557        	   year4 is a special format for the cms synthetic data*/
+558        	    year = put(clm_from_dt ,year4.);
+559        /*delete claims outside of time period of interest*/
+560        	if year<2008 then delete;
+561        	if year>2010 then delete;
+562        /* Indicate if data is icd 9 or 10 for date based on year
+563        	       (will have all icd-9 because years are 2008-2010*/
+564        	        if clm_from_dt  le '31oct2015'd then do;
+565        	        flag_icd910=9;
+566        	        end;
+567        	        if clm_from_dt  gt '31oct2015'd then do;
+568        	        flag_icd910=10;
+569        	        end;
+570        	        label flag_icd910='indicator if dx code is 9 or 10 based on date of claim';
+571        /*identify claims for crohn and ulcerative colitis--only keep those claims*/
+572        /*need 1 array for ICD-9 and 1 array for ICD-10*/
+573            if 2008 <= year <= 2010 then do; *set to years you want icd-9 codes applied;
+574            array  dgns9 (10) icd9_dgns_cd_1  - icd9_dgns_cd_10 ; *this dataset only has 10 dx codes--others may have more/less;
+575                    do i=1 to 10;
+576                    if substr(dgns9(i),1,3)='555' then cd_9=1;
+577                    if substr(dgns9(i),1,3)='556' then uc_9=1;
+578        			if substr(dgns9(i),1,3) in('555','556') then ibd_9=1;
+579                    end;
+580            end;
+581
+582            if 2008 <= year <= 2010 then do; *set to years want icd-10 dx codes applied;
+583            array  dgns10 (10) icd10_dgns_cd_1  - icd10_dgns_cd_10 ;
+584                    do t=1 to 10;
+585                    if substr(dgns10(t),1,3)='K50' then cd_10=1;
+586                    if substr(dgns10(t),1,3)='K51' then uc_10=1;
+587        			if substr(dgns10(t),1,3) in('K50','K51') then ibd_10=1;
+588                    end;
+589            end;
+590
+591            if uc_9  = . and
+592               cd_9  = . and
+593               uc_10 = . and
+594               cd_10 = .
+595               then delete;
+596        run; *there should be 7,568 if did not limit obs above;
+NOTE: DATA WORK.CROHNS_COUNT1
+
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      560:5   561:5   573:16   582:16
+
+NOTE: There were 44 observations read from the data set WORK.CLAIMS2.
+NOTE: The data set WORK.CROHNS_COUNT1 has 36 observations and 13 variables.
+NOTE: DATA elapsed:
+  wall  0.01 seconds
+  cpu   0.01 seconds
+597
+598        	/**  We want to count the number of visits/encounters for CD / UC.
+599        	     We are going to count up the encounters for cd in icd-9 and
+600        	     icd-10 and for uc in icd-9 and icd-10.  We are counting up
+601        	     UC because some case definitions allow patients to have
+602        	     encounters for UC despite actually having Crohn's disease.
+603        	     If you have questions about using counts with
+604        	     a by statement check out:
+605        	     https://blogs.sas.com/content/iml/2018/02/26/how-to-use-first-variable-and-last-variable-in-a-by-group-analysis-in-sas.html
+606        	     */
+607
+608        %macro counts(code= , code_count= , date_code= , age_code=, label1= , label2=, label3=);
+609
+610        proc sort data=crohns_count1    NODUPKEY;
+611        by desynpuf_id  clm_from_dt uc_9  cd_9  uc_10 cd_10 ;
+612        run;
+613
+614        data &code (keep = 					desynpuf_id
+615        					&date_code
+616        					&code_count
+617        					&age_code
+618        									bene_birth_dt
+619        									bene_sex_ident_cd
+620        									bene_race_cd
+621        									covstart
+622        									covend);
+623        set
+624        crohns_count1;
+625        by  desynpuf_id clm_from_dt;
+626        where &code=1;
+627        if first.desynpuf_id then do;
+628            &date_code = clm_from_dt ; /* if the first. statement was not used then this variable would label every claim_dt as the first cd/uc claim date */
+629        	&age_code=(clm_from_dt-bene_birth_dt )/365.25;
+630            &code_count=0;
+631        end;
+632         	&code_count+1;			/* the counter +1 must be after end so the counter applies beyond first.variable */
+633
+634         if last.desynpuf_id then output;
+635
+636         label &code_count = &label1;
+637         label &date_code  = &label2;
+638         label &age_code=&label3;
+639         format &date_code date9.;
+640        run;
+641
+642        /* check to see if the counter worked */
+643        /* generally people have more than 1
+644           encounter---if everyone only has 1
+645           encounter then your dataset could be
+646           set up as 1 record per person or there is
+647           a problem with the counting part of the data step */
+648
+649        proc freq data=&code;
+650        table &code_count;
+651        run;
+652        %mend;  /*** mend corresponds to macro counts above
+653        		need "%macro counts()" above and "%counts" below to work ***/
+654
+655        %counts(code =	cd_9 , code_count = cd9_count ,
+656        				date_code = cd9_date_first  , age_code=cd9_age_first ,
+657        	label1 = 'Number of Crohns encounters in ICD-9',
+658        	Label2 = 'Date of first CD diagnosis in ICD-9',
+659        	label3='Age of first CD diagnosis in ICD-9');
+NOTE: PROC SORT data=WORK.CROHNS_COUNT1
+
+NOTE: There were 36 observations read from the data set WORK.CROHNS_COUNT1.
+NOTE: 0 observations with duplicate key values were deleted.
+NOTE: The data set WORK.CROHNS_COUNT1 has 36 observations and 13 variables.
+NOTE: PROC SORT statement used.
+NOTE: DATA WORK.CD_9
+
+
+NOTE: There were 15 observations read from the data set WORK.CROHNS_COUNT1.
+      WHERE cd_9=1;
+NOTE: The data set WORK.CD_9 has 8 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+660        %counts(code =	uc_9 , code_count = uc9_count ,
+661        				date_code = uc9_date_first  , age_code=uc9_age_first ,
+662        	label1 = 'Number of ulcerative colitis encounters in Icd-9',
+663        	Label2 = 'Date of first uc diagnosis in Icd-9',
+664        	label3='Age of first uc diagnosis in Icd-9');
+NOTE: PROC SORT data=WORK.CROHNS_COUNT1
+
+NOTE: There were 36 observations read from the data set WORK.CROHNS_COUNT1.
+NOTE: 0 observations with duplicate key values were deleted.
+NOTE: The data set WORK.CROHNS_COUNT1 has 36 observations and 13 variables.
+NOTE: PROC SORT statement used.
+NOTE: DATA WORK.UC_9
+
+
+NOTE: There were 15 observations read from the data set WORK.CROHNS_COUNT1.
+      WHERE uc_9=1;
+NOTE: The data set WORK.UC_9 has 9 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+665        %counts(code =	ibd_9 , code_count = ibd9_count ,
+666        				date_code = ibd9_date_first  , age_code=ibd9_age_first ,
+667        	label1 = 'Number of inflammatory bowel disease encounters in Icd-9',
+668        	Label2 = 'Date of first ibd diagnosis in Icd-9',
+669        	label3='Age of first ibd diagnosis in Icd-9');
+NOTE: PROC SORT data=WORK.CROHNS_COUNT1
+
+NOTE: There were 36 observations read from the data set WORK.CROHNS_COUNT1.
+NOTE: 0 observations with duplicate key values were deleted.
+NOTE: The data set WORK.CROHNS_COUNT1 has 36 observations and 13 variables.
+NOTE: PROC SORT statement used.
+NOTE: DATA WORK.IBD_9
+
+
+NOTE: There were 29 observations read from the data set WORK.CROHNS_COUNT1.
+      WHERE ibd_9=1;
+NOTE: The data set WORK.IBD_9 has 9 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+670        %counts(code =	cd_10 , code_count = cd10_count ,
+671        				date_code = cd10_date_first  , age_code=cd10_age_first ,
+672        	label1 = 'Number of Crohns encounters in ICD-10',
+673        	Label2 = 'Date of first CD diagnosis in ICD-10',
+674        	label3='Age of first CD diagnosis in ICD-10');
+NOTE: PROC SORT data=WORK.CROHNS_COUNT1
+
+NOTE: There were 36 observations read from the data set WORK.CROHNS_COUNT1.
+NOTE: 0 observations with duplicate key values were deleted.
+NOTE: The data set WORK.CROHNS_COUNT1 has 36 observations and 13 variables.
+NOTE: PROC SORT statement used.
+NOTE: DATA WORK.CD_10
+
+
+NOTE: There were 7 observations read from the data set WORK.CROHNS_COUNT1.
+      WHERE cd_10=1;
+NOTE: The data set WORK.CD_10 has 5 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+675        %counts(code =	uc_10 , code_count = uc10_count ,
+676        				date_code = uc10_date_first  , age_code=uc10_age_first ,
+677        	label1 = 'Number of ulcerative colitis encounters in Icd-10',
+678        	Label2 = 'Date of first uc diagnosis in Icd-10',
+679        	label3='Age of first uc diagnosis in Icd-10');
+NOTE: PROC SORT data=WORK.CROHNS_COUNT1
+
+NOTE: There were 36 observations read from the data set WORK.CROHNS_COUNT1.
+NOTE: 0 observations with duplicate key values were deleted.
+NOTE: The data set WORK.CROHNS_COUNT1 has 36 observations and 13 variables.
+NOTE: PROC SORT statement used.
+NOTE: DATA WORK.UC_10
+
+
+NOTE: There were 7 observations read from the data set WORK.CROHNS_COUNT1.
+      WHERE uc_10=1;
+NOTE: The data set WORK.UC_10 has 4 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+680        %counts(code =	ibd_10 , code_count = ibd10_count ,
+681        				date_code = ibd10_date_first  , age_code=ibd10_age_first ,
+682        	label1 = 'Number of inflammatory bowel disease encounters in Icd-10',
+683        	Label2 = 'Date of first ibd diagnosis in Icd-10',
+684        	label3='Age of first ibd diagnosis in Icd-10');
+NOTE: PROC SORT data=WORK.CROHNS_COUNT1
+
+NOTE: There were 36 observations read from the data set WORK.CROHNS_COUNT1.
+NOTE: 0 observations with duplicate key values were deleted.
+NOTE: The data set WORK.CROHNS_COUNT1 has 36 observations and 13 variables.
+NOTE: PROC SORT statement used.
+NOTE: DATA WORK.IBD_10
+
+
+NOTE: There were 13 observations read from the data set WORK.CROHNS_COUNT1.
+      WHERE ibd_10=1;
+NOTE: The data set WORK.IBD_10 has 7 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+685
+686
+687        /**combine datasets for unique days of uc9 and cd9*/
+688        data cduc (keep=		desynpuf_id
+689        						bene_birth_dt
+690        						bene_sex_ident_cd
+691        						bene_race_cd
+692        						covstart
+693        						covend
+694        						cd9: uc9: cd10: uc10: ibd9: ibd10:);
+695        /**keep statement note: anything starting with the variable after the colon will be included*/
+696            merge
+697            cd_9
+698            uc_9
+699        	ibd_9
+700            cd_10
+701            uc_10
+702        	ibd_10;
+703            by desynpuf_id;
+704            if cd9_count =. then cd9_count=0;
+705            if uc9_count =. then uc9_count=0;
+706        	if ibd9_count =. then ibd9_count=0;
+707            cd9_prop     =cd9_count/ibd9_count;
+708            if cd10_count=. then cd10_count=0;
+709            if uc10_count=. then uc10_count=0;
+710        	if ibd10_count=. then ibd10_count=0;
+711            cd10_prop    =cd10_count/ibd10_count;
+712        	cd_date_first  = min(cd9_date_first,cd10_date_first);
+713        	ibd_date_first = min(cd9_date_first,cd10_date_first, uc9_date_first,uc10_date_first);
+714        cd_age_dx   = (cd_date_first - bene_birth_dt )/365.25;
+715        ibd_age_dx  = (ibd_date_first - bene_birth_dt )/365.25;
+716        fuptoCD    = cd_date_first    - covstart ;
+717        fupafterCD = covend     - cd_date_first ;
+718        label cd_age_dx  	= 'Age at first CD encounter';
+719        label ibd_age_dx 	= 'AGe at first IBD encounter';
+720        label fuptoCD		= 'Time between start of Medicare coverage and CD diagnosis date';
+721        label fupafterCD	= 'Time between first CD encounter and death or end of followup';
+722        	       label cd_date_first  =       'Date of first encounter for Crohns';
+723        	       label ibd_date_first =       'Date of first encounter for IBD ';
+724        	       label cd9_prop               =     'Proportion of ICD-9 counter that were Crohn encounters';
+725        	       label cd10_prop       =     'Proportion of ICD-10 counter that were Crohn encounters';
+726        		   label ibd9_count = 'Number of IBD encounters (CD or UC) in icd-9';
+727        		   label ibd10_count = 'Number of IBD encounters (CD or UC) in icd-10';
+728        run;
+NOTE: DATA WORK.CDUC
+
+NOTE: Division by zero detected at line 711 column 29.
+desynpuf_id=P005A bene_birth_dt=15MAY1952 bene_race_cd=2 bene_sex_ident_cd=1 covstart=01JAN2008 covend=31DEC2010
+cd9_date_first=. cd9_age_first=. cd9_count=2 uc9_date_first=. uc9_age_first=. uc9_count=2 ibd9_date_first=.
+ibd9_age_first=. ibd9_count=3 cd10_date_first=. cd10_age_first=. cd10_count=0 uc10_date_first=. uc10_age_first=.
+uc10_count=0 ibd10_date_first=. ibd10_age_first=. ibd10_count=0 cd9_prop=0.6666666667 cd10_prop=. cd_date_first=.
+ibd_date_first=. cd_age_dx=. ibd_age_dx=. fuptoCD=. fupafterCD=. FIRST.desynpuf_id=1 LAST.desynpuf_id=1 _ERROR_=1 _N_=5
+NOTE: Division by zero detected at line 711 column 29.
+desynpuf_id=P007A bene_birth_dt=15JUL1958 bene_race_cd=1 bene_sex_ident_cd=1 covstart=01JAN2008 covend=31DEC2010
+cd9_date_first=. cd9_age_first=. cd9_count=2 uc9_date_first=01APR2008 uc9_age_first=49.713894593 uc9_count=1
+ibd9_date_first=. ibd9_age_first=. ibd9_count=3 cd10_date_first=. cd10_age_first=. cd10_count=0 uc10_date_first=.
+uc10_age_first=. uc10_count=0 ibd10_date_first=. ibd10_age_first=. ibd10_count=0 cd9_prop=0.6666666667 cd10_prop=.
+cd_date_first=. ibd_date_first=17623 cd_age_dx=. ibd_age_dx=49.713894593 fuptoCD=.
+fupafterCD=. FIRST.desynpuf_id=1 LAST.desynpuf_id=1 _ERROR_=1 _N_=7
+NOTE: Missing values were generated as a result of performing an operation on missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      5 at 714:30   5 at 714:47   1 at 715:31   1 at 715:48   5 at 716:31   5 at 717:25
+NOTE: Mathematical operations could not be performed at the following
+      places. The results of the operations have been set to missing
+      values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      2 at 711:29
+
+NOTE: There were 8 observations read from the data set WORK.CD_9.
+NOTE: There were 9 observations read from the data set WORK.UC_9.
+NOTE: There were 9 observations read from the data set WORK.IBD_9.
+NOTE: There were 5 observations read from the data set WORK.CD_10.
+NOTE: There were 4 observations read from the data set WORK.UC_10.
+NOTE: There were 7 observations read from the data set WORK.IBD_10.
+NOTE: The data set WORK.CDUC has 9 observations and 26 variables.
+NOTE: DATA elapsed:
+  wall  0.02 seconds
+  cpu   0.02 seconds
+729
+730        proc print data=cduc (obs=20);
+731        run;
+NOTE: PROC PRINT data=WORK.CDUC
+
+NOTE: PROC PRINT completed: 9 observations printed, 26 variables
+
+NOTE: There were 9 observations read from the data set WORK.CDUC.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+732        proc contents data=cduc; run;
+NOTE: PROC CONTENTS data=WORK.CDUC
+
+733        proc means data=cduc
+734              n mean median p25 p75 min max;
+735              var cd9: uc9: cd10: uc10: ibd9: ibd10:;
+736        run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+737
+738        /*Now that we have identified our 1 record per person IBD cohort, let's count IBD drug use*/
+739
+740        %macro counts(code= , code_count= , date_code= , age_code=, label1= , label2=, label3=);
+741
+742        proc sort data=pde_ndc    NODUPKEY;
+743        by desynpuf_id  srvc_dt ndc drug:;
+744        run;
+745
+746        data &code (keep = 	desynpuf_id
+747        					&date_code
+748        					&code_count );
+749        set
+750        pde_ndc;
+751        by  desynpuf_id srvc_dt;
+752        where &code=1;
+753        if first.desynpuf_id then do;
+754            &date_code = srvc_dt; /* if the first. statement was not used then this variable would label every claim_dt as the first cd/uc claim date */
+755            &code_count=0;
+756        end;
+757         	&code_count+1;			/* the counter +1 must be after end so the counter applies beyond first.variable */
+758
+759         if last.desynpuf_id then output;
+760
+761         label &code_count = &label1;
+762         label &date_code  = &label2;
+763         format &date_code date9.;
+764        run;
+765        proc freq data=&code;
+766        table &code_count;
+767        run;
+768        %mend;  /*** mend corresponds to macro counts above
+769        		need "%macro counts()" above and "%counts" below to work ***/
+770
+771        %counts(code =	drug_biologic, code_count = drug_biologic_count ,
+772        				date_code = drug_biologic_date_first  ,
+773        	label1 = 'Number of biologic prescription fills',
+774        	Label2 = 'Date of first biologic prescription fill');
+NOTE: PROC SORT data=WORK.PDE_NDC
+
+NOTE: There were 20 observations read from the data set WORK.PDE_NDC.
+NOTE: 0 observations with duplicate key values were deleted.
+NOTE: The data set WORK.PDE_NDC has 20 observations and 21 variables.
+NOTE: PROC SORT statement used.
+NOTE: DATA WORK.DRUG_BIOLOGIC
+
+
+NOTE: There were 6 observations read from the data set WORK.PDE_NDC.
+      WHERE drug_biologic=1;
+NOTE: The data set WORK.DRUG_BIOLOGIC has 4 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+775        /*%counts(code =	drug_antibiotics, code_count = drug_antibiotics_count ,
+776        				date_code = drug_antibiotics_date_first  ,
+777        	label1 = 'Number of antibiotics prescription fills',
+778        	Label2 = 'Date of first antibiotics prescription fill');*/
+779        %counts(code =	drug_immunomodulator, code_count = drug_immunomodulator_count ,
+780        				date_code = drug_immunomodulator_date_first  ,
+781        	label1 = 'Number of immunomodulator prescription fills',
+782        	Label2 = 'Date of first immunomodulator prescription fill');
+NOTE: PROC SORT data=WORK.PDE_NDC
+
+NOTE: There were 20 observations read from the data set WORK.PDE_NDC.
+NOTE: 0 observations with duplicate key values were deleted.
+NOTE: The data set WORK.PDE_NDC has 20 observations and 21 variables.
+NOTE: PROC SORT statement used.
+NOTE: DATA WORK.DRUG_IMMUNOMODULATOR
+
+
+NOTE: There were 9 observations read from the data set WORK.PDE_NDC.
+      WHERE drug_immunomodulator=1;
+NOTE: The data set WORK.DRUG_IMMUNOMODULATOR has 4 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+783        %counts(code =	drug_steroids, code_count = drug_steroids_count ,
+784        				date_code = drug_steroids_date_first  ,
+785        	label1 = 'Number of steroids prescription fills',
+786        	Label2 = 'Date of first steroids prescription fill');
+NOTE: PROC SORT data=WORK.PDE_NDC
+
+NOTE: There were 20 observations read from the data set WORK.PDE_NDC.
+NOTE: 0 observations with duplicate key values were deleted.
+NOTE: The data set WORK.PDE_NDC has 20 observations and 21 variables.
+NOTE: PROC SORT statement used.
+NOTE: DATA WORK.DRUG_STEROIDS
+
+
+NOTE: There were 1 observations read from the data set WORK.PDE_NDC.
+      WHERE drug_steroids=1;
+NOTE: The data set WORK.DRUG_STEROIDS has 1 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+787        %counts(code =	drug_5asa, code_count = drug_5asa_count ,
+788        				date_code = drug_5asa_date_first  ,
+789        	label1 = 'Number of 5asa prescription fills',
+790        	Label2 = 'Date of first 5asa prescription fill');
+NOTE: PROC SORT data=WORK.PDE_NDC
+
+NOTE: There were 20 observations read from the data set WORK.PDE_NDC.
+NOTE: 0 observations with duplicate key values were deleted.
+NOTE: The data set WORK.PDE_NDC has 20 observations and 21 variables.
+NOTE: PROC SORT statement used.
+NOTE: DATA WORK.DRUG_5ASA
+
+
+NOTE: There were 4 observations read from the data set WORK.PDE_NDC.
+      WHERE drug_5asa=1;
+NOTE: The data set WORK.DRUG_5ASA has 2 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+791        /*this macro counter can be used for specific drugs in addition to drug class*/
+792        	data drugs;
+793        	merge drug_biologic /*drug_antibiotics*/ drug_immunomodulator drug_steroids drug_5asa;
+794        	by desynpuf_id;
+795        	run;
+NOTE: DATA WORK.DRUGS
+
+
+NOTE: There were 4 observations read from the data set WORK.DRUG_BIOLOGIC.
+NOTE: There were 4 observations read from the data set WORK.DRUG_IMMUNOMODULATOR.
+NOTE: There were 1 observations read from the data set WORK.DRUG_STEROIDS.
+NOTE: There were 2 observations read from the data set WORK.DRUG_5ASA.
+NOTE: The data set WORK.DRUGS has 7 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+796        /*make sure there is only 1 record per person (no dupes)*/
+797        	proc sort data=drugs nodupkey out=try; by desynpuf_id; run;
+NOTE: PROC SORT data=WORK.DRUGS
+
+NOTE: There were 7 observations read from the data set WORK.DRUGS.
+NOTE: 0 observations with duplicate key values were deleted.
+NOTE: The data set WORK.TRY has 7 observations and 9 variables.
+NOTE: PROC SORT statement used.
+798
+799        /*merge drug info with the IBD info*/
+800        proc sort data=drugs; by desynpuf_id;
+801        proc sort data=cduc; by desynpuf_id;
+NOTE: PROC SORT data=WORK.DRUGS
+
+NOTE: There were 7 observations read from the data set WORK.DRUGS.
+NOTE: The data set WORK.DRUGS has 7 observations and 9 variables.
+NOTE: PROC SORT statement used.
+802        run;
+NOTE: PROC SORT data=WORK.CDUC
+
+NOTE: There were 9 observations read from the data set WORK.CDUC.
+NOTE: The data set WORK.CDUC has 9 observations and 26 variables.
+NOTE: PROC SORT statement used.
+803
+804        data cduc2;
+805        merge cduc (in=a)
+806        drugs (in=b);
+807        by desynpuf_id;
+808        if a;
+809        if drug_biologic_count=. then drug_biologic_count=0;
+810        if drug_immunomodulator_count=. then drug_immunomodulator_count=0;
+811        if drug_steroids_count=. then drug_steroids_count=0;
+812        if drug_5asa_count=. then drug_5asa_count=0;
+813        run;
+NOTE: DATA WORK.CDUC2
+
+
+NOTE: There were 9 observations read from the data set WORK.CDUC.
+NOTE: There were 7 observations read from the data set WORK.DRUGS.
+NOTE: The data set WORK.CDUC2 has 9 observations and 34 variables.
+NOTE: DATA elapsed:
+  wall  0.02 seconds
+  cpu   0.02 seconds
+814
+815        	/*** part 2 section - END ***/
+816        	/*** part 2 section - END ***/
+817        	/*** part 2 section - END ***/
+818
+819
+820
+821
+822        	/*** part 3 section - BEG - Start ***/
+823        	/*** part 3 section - BEG - Start ***/
+824        	/*** part 3 section - BEG - Start ***/
+825
+826
+827
+828        /*  Now that our 1 record per person dataset is set up with
+829            counts of CD/UC/IBD and demographic info, we can start
+830            to apply the validated case definitions from the
+831            literature to our cohort.
+832            We will name each dataset the name of the validation study.
+833            We have grouped the validation studies by commonalities in
+834            case definitions.
+835            */
+836
+837        /*  There are N studies that use ICD-9 diagnoses
+838            for their case definitions */
+839
+840        data work.DiDomenicantonio2014;
+841        set
+842        cduc2
+843        ;
+844        if cd9_count  <   1 then delete;
+845        if uc9_count  >=  1 then delete;
+846        *although not specified in validation study, delete those without a first cd diagnosis date;
+847        if cd9_date_first=. then delete;
+848        run;
+NOTE: DATA WORK.DIDOMENICANTONIO2014
+
+
+NOTE: There were 9 observations read from the data set WORK.CDUC2.
+NOTE: The data set WORK.DIDOMENICANTONIO2014 has 0 observations and 34 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+849
+850
+851        title1 'DiDomenicantonio 2014 (PMID:24890621 )';
+852        title2 'At least 1 ICD-9 555.x during hospitalization. If UC [556.x] then exclude';
+853        title3 'Italy';
+854        title4  'Validation years: 2000-2009';
+855        title5  'Inpatient only';
+856        title6  'No minimum follow-up';
+857        title7  'No age restriction';
+858        title8  'Sensitivity 82.2%';
+859
+860
+861        proc means data=work.DiDomenicantonio2014   n mean median min max;
+862        var cd9: uc9: cd10: uc10: ibd9: ibd10: covstart
+863        									covend;
+864        run;
+NOTE: PROC MEANS
+NOTE: No observations in data set WORK.DIDOMENICANTONIO2014.
+NOTE: PROC MEANS statement used.
+865
+866        proc freq data=work.DiDomenicantonio2014;
+867        table bene_sex_ident_cd bene_race_cd   drug:;
+868        run;
+NOTE: PROC FREQ
+NOTE: No observations in data set WORK.DIDOMENICANTONIO2014.
+869
+870        data Herrinton2007;
+871        set cduc2;
+872        if cd9_count<1 then delete;
+873        *although not specified in validation study, delete those without a first cd diagnosis date;
+874        if cd9_date_first=. then delete;
+875        *calculate minimum cd date from icd-9 and 10;
+876        cd_date_first=min(cd9_date_first, cd10_date_first);
+877        *calculate age at first cd;
+878        age_cd_dx=min(cd9_age_first, cd10_age_first);
+879        /*add duration of followup based on cd date first and end of follow-up variables*/
+880        cd_fup=covend-cd_date_first;
+881        label cd_fup='time between cd diagnosis and end of follow-up';
+882        run;
+NOTE: DATA WORK.HERRINTON2007
+
+
+NOTE: There were 9 observations read from the data set WORK.CDUC2.
+NOTE: The data set WORK.HERRINTON2007 has 3 observations and 37 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+883
+884        title1 'Herrinton2007 (PMID:17219403 );
+885                *= 1 ICD-9 555.x;
+886                *United States
+887                Validation years: 1999-2001
+888                Inpatient or outpatient
+889                No minimum follow-up
+890                No age restriction
+891                PPV 18-67%';
+892
+893        proc means data=Herrinton2007 n mean median min max;
+894        var age_cd_dx cd9: uc9: cd10: uc10: ibd9: ibd10: cd_fup;
+895        run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+896
+897        proc freq data=Herrinton2007;
+898        table bene_sex_ident_cd bene_race_cd   drug:;
+899        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+900
+901

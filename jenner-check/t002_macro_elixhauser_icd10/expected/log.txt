@@ -1,0 +1,323 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* small mock hospital table in the shape the macro expects: one row per stay, diag01-diag25 */
+4          data hosp_0405;
+5            length id 8 diag01-diag25 $6;
+6            input id diag01-diag05;
+7            datalines;
+16         ;
+17         run;
+NOTE: DATA WORK.HOSP_0405
+
+NOTE: Variable diag06 is uninitialized.
+NOTE: Variable diag07 is uninitialized.
+NOTE: Variable diag08 is uninitialized.
+NOTE: Variable diag09 is uninitialized.
+NOTE: Variable diag10 is uninitialized.
+NOTE: Variable diag11 is uninitialized.
+NOTE: Variable diag12 is uninitialized.
+NOTE: Variable diag13 is uninitialized.
+NOTE: Variable diag14 is uninitialized.
+NOTE: Variable diag15 is uninitialized.
+NOTE: Variable diag16 is uninitialized.
+NOTE: Variable diag17 is uninitialized.
+NOTE: Variable diag18 is uninitialized.
+NOTE: Variable diag19 is uninitialized.
+NOTE: Variable diag20 is uninitialized.
+NOTE: Variable diag21 is uninitialized.
+NOTE: Variable diag22 is uninitialized.
+NOTE: Variable diag23 is uninitialized.
+NOTE: Variable diag24 is uninitialized.
+NOTE: Variable diag25 is uninitialized.
+NOTE: Processing inline DATALINES (8 lines)
+
+NOTE: The data set WORK.HOSP_0405 has 8 observations and 26 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+18
+19
+20         *Goal add in Elixhauser comorbidity score for icd-10;
+21         *http://mchp-appserv.cpe.umanitoba.ca/Upload/SAS/_ElixhauserICD10.sas.txt;
+22         *this program has been edited from the web version to remove dxtype;
+23
+24         /*  This is the Elixhauser Comorbidity Index macro code using ICD-10-CA
+25
+26             This program reads through the diagnosis codes of patient abstract records in a hospital
+27             file and identifies whether the record belongs to one or more of 31 different
+28             Elixhauser Comorbdity (ELX) groups.  The groups are identified by using the ICD-10
+29             diagnosis codes listed in Quan et al., "Coding Algorithms for Defining Comorbidities
+30             in ICD-9-CM and ICD-10 Administrative Data", Medical Care:43(11), Nov. 2005 p1130-1139.
+31
+32             The original SAS code for this program was developed by Hude Quan's group at the U of C
+33             in Calgary, and modified to work with MCHP data.
+34
+35             The diagnosis codes match on either 3, 4, 5 or 6 digits, as described in the article.
+36             All 25 diagnosis and diagnosis type fields are reviewed.
+37
+38             Diagnosis codes are checked with the IN: statement at the 3, 4, 5, or 6th digit level.
+39             Diagnoses are excluded if the diagnosis type (DXTYPE##) = '2' (post-admit comorbidity - a
+40             condition arising after admission).
+41
+42             Date:  May 11, 2006
+43             Author: Ken Turner & Charles Burchill
+44             File Name: /home/kturner/comorbidity/elixhausern/ElixhauserICD10_macro.sas
+45         */
+46
+47         %macro _ElixhauserICD10 (DATA      =,    /* input data set */
+48                                  OUT =,    /* output data set */
+49                                  dx = /*diag01-diag25,  /* range of diagnosis variables (diag01-diag25) */
+50         							) ;
+51         	%put Elixhauser Comorbidity Index Macro - ICD10 Codes ;
+52         	%put Manitoba Centre for Health Policy, Based on Code from Hude Quan University of Calgary ;
+53         	%put Quan et al., Coding Algorithms for Defining Comorbidities ;
+54         	%put     in ICD-9-CM and ICD-10 Administrative Data, Medical Care:43(11), Nov. 2005 p1130-1139 ;
+55         	%put Version 1.0e  February 23, 2007 ;
+56
+57             data &OUT;
+58             set &DATA  ;
+59
+60             /*  set up array for individual ELX group counters */
+61             array ELX_GRP (31) ELX_GRP_1 - ELX_GRP_31;
+62
+63             /*  set up array for each diagnosis code within a record */
+64             array DX (*) &dx;
+65
+66             /*  initialize all ELX group counters to zero */
+67             do i = 1 to 31;
+68                ELX_GRP(i) = 0;
+69             end;
+70
+71             /*  check each set of diagnoses codes for each ELX group. */
+72
+73             do i = 1 to dim(dx) UNTIL (DX(i)=' ');   /* for each set of diagnoses codes */
+74
+75           /* identify ELX group */
+76
+77                   /* Congestive Heart Failure */
+78                   if  DX(i) IN:  ('I099','I110','I130','I132','I255','I420','I425','I426','I427','I428',
+79                                   'I429','I43','I50','P290') then ELX_GRP_1 = 1;
+80                     LABEL ELX_GRP_1 = 'Congestive Heart Failure';
+81
+82
+83                   /*Caridiac Arrhythmia*/
+84                   if  DX(i) IN:  ('I441','I442','I443','I456','I459','I47','I48','I49','R000','R001',
+85                                   'R008','T821','Z450','Z950') then ELX_GRP_2 = 1;
+86                     LABEL ELX_GRP_2 = 'Caridiac Arrhythmia';
+87
+88                   /*Valvular Disease*/
+89                   if  DX(i) IN:  ('A520','I05','I06','I07','I08','I091','I098','I34','I35','I36','I37',
+90                                   'I38','I39','Q230','Q231','Q232','Q233','Z952','Z953','Z954')
+91                                   then ELX_GRP_3 = 1;
+92                     LABEL ELX_GRP_3 = 'Valvular Disease';
+93
+94                   /*Pulmonary Circulation Disorders*/
+95                   if  DX(i) IN:  ('I26','I27','I280','I288','I289') then ELX_GRP_4 = 1;
+96                     LABEL ELX_GRP_4 = 'Pulmonary Circulation Disorders';
+97
+98                   /*Peripheral Vascular Disorders*/
+99                   if  DX(i) IN:  ('I70','I71','I731','I738','I739','I771','I790','I792','K551','K558',
+100                                  'K559','Z958','Z959') then ELX_GRP_5 = 1;
+101                    LABEL ELX_GRP_5 = 'Peripheral Vascular Disorders';
+102
+103                  /*Hypertension Uncomlicated*/
+104                  if  DX(i) IN:  ('I10') then ELX_GRP_6 = 1;
+105                    LABEL ELX_GRP_6 = 'Hypertension Uncomplicated';
+106
+107                  /*Hypertension comlicated*/
+108                  if  DX(i) IN:  ('I11','I12','I13','I15') then ELX_GRP_7 = 1;
+109                    LABEL ELX_GRP_7 ='Hypertension Complicated';
+110
+111                  /*Paralysis*/
+112                  if  DX(i) IN:  ('G041','G114','G801','G802','G81','G82','G830','G831','G832','G833',
+113                                  'G834','G839') then ELX_GRP_8 = 1;
+114                    LABEL ELX_GRP_8 = 'Paralysis';
+115
+116                  /* Other Neurological Disorders*/
+117                  if  DX(i) IN:  ('G10','G11','G12','G13','G20','G21','G22','G254','G255','G312','G318',
+118                                  'G319','G32','G35','G36','G37','G40','G41','G931','G934','R470','R56')
+119                                  then ELX_GRP_9 = 1;
+120                    LABEL ELX_GRP_9 = 'Other Neurological Disorders';
+121
+122                  /*Chronic Pulmonary Disease*/
+123                  if  DX(i) IN:  ('I278','I279','J40','J41','J42','J43','J44','J45','J46','J47','J60','J61',
+124                                  'J62','J63','J64','J65','J66','J67','J684','J701','J703')
+125                                  then ELX_GRP_10 = 1;
+126                    LABEL ELX_GRP_10 = 'Chronic Pulmonary Disease';
+127
+128                  /*Diabetes Uncomplicated*/
+129                  if  DX(i) IN:  ('E100','E101','E109','E110','E111','E119','E120','E121','E129','E130',
+130                                  'E131','E139','E140','E141','E149') then ELX_GRP_11 = 1;
+131                    LABEL ELX_GRP_11 = 'Diabetes Uncomplicated';
+132
+133                  /*Diabetes Complicated*/
+134                  if  DX(i) IN:  ('E102','E103','E104','E105','E106','E107','E108','E112','E113','E114','E115',
+135                                  'E116','E117','E118','E122','E123','E124','E125','E126','E127','E128','E132',
+136                                  'E133','E134','E135','E136','E137','E138','E142','E143','E144','E145','E146',
+137                                  'E147','E148') then ELX_GRP_12 = 1;
+138                    LABEL ELX_GRP_12 = 'Diabetes Complicated';
+139
+140                  /*Hypothyroidism*/
+141                  if  DX(i) IN:  ('E00','E01','E02','E03','E890') then ELX_GRP_13 = 1;
+142                    LABEL ELX_GRP_13 = 'Hypothyroidism';
+143
+144                  /*Renal Failure*/
+145                  if  DX(i) IN:  ('I120','I131','N18','N19','N250','Z490','Z491','Z492','Z940','Z992')
+146                                  then ELX_GRP_14 = 1;
+147                    LABEL ELX_GRP_14 = 'Renal Failure';
+148
+149                  /*Liver Disease*/
+150                  if  DX(i) IN:  ('B18','I85','I864','I982','K70','K711','K713','K714','K715','K717','K72','K73',
+151                                  'K74','K760','K762','K763','K764','K765','K766','K767','K768','K769','Z944')
+152                                  then ELX_GRP_15 = 1;
+153                    LABEL ELX_GRP_15 = 'Liver Disease';
+154
+155                  /*Peptic Ulcer Disease excluding bleeding*/
+156                  if  DX(i) IN:  ('K257','K259','K267','K269','K277','K279','K287','K289') then ELX_GRP_16 = 1;
+157                    LABEL ELX_GRP_16 = 'Peptic Ulcer Disease excluding bleeding';
+158
+159                  /*AIDS/HIV*/
+160                  if  DX(i) IN:  ('B20','B21','B22','B24') then ELX_GRP_17 = 1;
+161                    LABEL ELX_GRP_17 = 'AIDS/HIV';
+162
+163                  /*Lymphoma*/
+164                  if  DX(i) IN:  ('C81','C82','C83','C84','C85','C88','C96','C900','C902') then ELX_GRP_18 = 1;
+165                    LABEL ELX_GRP_18 = 'Lymphoma';
+166
+167                  /*Metastatic Cancer*/
+168                  if  DX(i) IN:  ('C77','C78','C79','C80') then ELX_GRP_19 = 1;
+169                    LABEL ELX_GRP_19 ='Metastatic Cancer';
+170
+171                  /*Solid Tumor without Metastasis*/
+172                  if  DX(i) IN:  ('C00','C01','C02','C03','C04','C05','C06','C07','C08','C09','C10','C11','C12','C13',
+173                                  'C14','C15','C16','C17','C18','C19','C20','C21','C22','C23','C24','C25','C26','C30',
+174                                  'C31','C32','C33','C34','C37','C38','C39','C40','C41','C43','C45','C46','C47','C48',
+175                                  'C49','C50','C51','C52','C53','C54','C55','C56','C57','C58','C60','C61','C62','C63',
+176                                  'C64','C65','C66','C67','C68','C69','C70','C71','C72','C73','C74','C75','C76','C97')
+177                                  then ELX_GRP_20 = 1;
+178                    LABEL ELX_GRP_20 = 'Solid Tumor without Metastasis';
+179
+180                  /*Rheumatoid Arthritis/collagen*/
+181                  if  DX(i) IN:  ('L940','L941','L943','M05','M06','M08','M120','M123','M30','M310','M311','M312','M313',
+182                                  'M32','M33','M34','M35','M45','M461','M468','M469') then ELX_GRP_21 = 1;
+183                    LABEL ELX_GRP_21 = 'Rheumatoid Arthritis/collagen';
+184
+185                  /*Coagulopathy*/
+186                  if  DX(i) IN:  ('D65','D66','D67','D68','D691','D693','D694','D695','D696') then ELX_GRP_22 = 1;
+187                    LABEL ELX_GRP_22 = 'Coagulopathy';
+188
+189                  /*Obesity*/
+190                  if  DX(i) IN:  ('E66') then ELX_GRP_23 = 1;
+191                    LABEL ELX_GRP_23 = 'Obesity';
+192
+193                  /*Weight Loss*/
+194                  if  DX(i) IN:  ('E40','E41','E42','E43','E44','E45','E46','R634','R64') then ELX_GRP_24 = 1;
+195                    LABEL ELX_GRP_24 = 'Weight Loss';
+196
+197                  /*Fluid and Electrolyte Disorders*/
+198                  if  DX(i) IN:  ('E222','E86','E87') then ELX_GRP_25 = 1;
+199                    LABEL ELX_GRP_25 = 'Fluid and Electrolyte Disorders';
+200
+201                  /*Blood Loss Anemia*/
+202                  if  DX(i) IN:  ('D500') then ELX_GRP_26 = 1;
+203                    LABEL ELX_GRP_26 = 'Blood Loss Anemia';
+204
+205                  /*Deficiency Anemia*/
+206                  if  DX(i) IN:  ('D508','D509','D51','D52','D53') then ELX_GRP_27 = 1;
+207                    LABEL ELX_GRP_27 = 'Deficiency Anemia';
+208
+209                  /*Alcohol Abuse*/
+210                  if  DX(i) IN:  ('F10','E52','G621','I426','K292','K700','K703','K709','T51','Z502','Z714','Z721')
+211                                  then ELX_GRP_28 = 1;
+212                    LABEL ELX_GRP_28 = 'Alcohol Abuse';
+213
+214                  /*Drug Abuse*/
+215                  if  DX(i) IN:  ('F11','F12','F13','F14','F15','F16','F18','F19','Z715','Z722') then ELX_GRP_29 = 1;
+216                    LABEL ELX_GRP_29 = 'Drug Abuse';
+217
+218                  /*Psychoses*/
+219                  if  DX(i) IN:  ('F20','F22','F23','F24','F25','F28','F29','F302','F312','F315') then ELX_GRP_30 = 1;
+220                    LABEL ELX_GRP_30 = 'Psychoses';
+221
+222                  /*Depression*/
+223                  if  DX(i) IN:  ('F204','F313','F314','F315','F32','F33','F341','F412','F432') then ELX_GRP_31 = 1;
+224                    LABEL ELX_GRP_31 = 'Depression';
+225            end;
+226
+227            TOT_GRP = ELX_GRP_1  + ELX_GRP_2  +  ELX_GRP_3  +  ELX_GRP_4  +  ELX_GRP_5  +  ELX_GRP_6  +  ELX_GRP_7  +
+228                      ELX_GRP_8  + ELX_GRP_9  +  ELX_GRP_10 +  ELX_GRP_11 +  ELX_GRP_12 +  ELX_GRP_13 +  ELX_GRP_14 +
+229                      ELX_GRP_15 + ELX_GRP_16 +  ELX_GRP_17 +  ELX_GRP_18 +  ELX_GRP_19 +  ELX_GRP_20 +  ELX_GRP_21 +
+230                      ELX_GRP_22 + ELX_GRP_23 +  ELX_GRP_24 +  ELX_GRP_25 +  ELX_GRP_26 +  ELX_GRP_27 +  ELX_GRP_28 +
+231                      ELX_GRP_29 + ELX_GRP_30 +  ELX_GRP_31;
+232             LABEL TOT_GRP='Total Elixhauser Groups per record';
+233
+234        	run;
+235
+236        %mend _ElixhauserICD10;
+237
+238
+239        /****************  Example Program Code ****************
+240        data hosp_0405;
+241           set cpe8.hsp0405(obs=10000);
+242        run;
+243
+244           * macro call *;
+245
+246           %_ElixhauserICD10 (DATA     =hosp_0405,
+247                              OUT      =ELX_groups,
+248                              dx       =diag01-diag25,
+249                              dxtype   =diagtype01-diagtype25);
+250
+251
+252
+253        **************************************************
+254        *  Analysis Section of program                   *
+255        **************************************************;
+256
+257
+258        PROC FREQ data=ELX_groups;
+259           TITLE1  "Elixhauser Comorbidity Groups, Excluding Diagnosis Type of";
+260           TITLE2  "'Condition Arising After Beginning of Hospital Observation or Treatment'";
+261           TITLE3  "Using ICD-10-CA Coding";
+262           TABLES  ELX_GRP: TOT_GRP;
+263        RUN;
+264
+265        ****/
+266
+267
+268        %_ElixhauserICD10 (DATA     =hosp_0405,
+269                           OUT      =ELX_groups,
+270                           dx       =diag01-diag25);
+Elixhauser Comorbidity Index Macro - ICD10 Codes
+Manitoba Centre for Health Policy, Based on Code from Hude Quan University of Calgary
+Quan et al., Coding Algorithms for Defining Comorbidities
+in ICD-9-CM and ICD-10 Administrative Data, Medical Care:43(11), Nov. 2005 p1130-1139
+Version 1.0e  February 23, 2007
+NOTE: DATA WORK.ELX_GROUPS
+
+
+NOTE: There were 8 observations read from the data set WORK.HOSP_0405.
+NOTE: The data set WORK.ELX_GROUPS has 8 observations and 59 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+271
+272        proc print data=ELX_groups noobs;
+273          var id diag01-diag04 TOT_GRP ELX_GRP_1 ELX_GRP_2 ELX_GRP_19 ELX_GRP_31;
+274        run;
+NOTE: PROC PRINT data=WORK.ELX_GROUPS
+
+NOTE: PROC PRINT completed: 8 observations printed, 10 variables
+
+NOTE: There were 8 observations read from the data set WORK.ELX_GROUPS.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+275        PROC FREQ data=ELX_groups;
+276           TITLE1  "Elixhauser Comorbidity Groups";
+277           TITLE3  "Using ICD-10-CA Coding";
+278           TABLES  TOT_GRP;
+279        RUN;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.

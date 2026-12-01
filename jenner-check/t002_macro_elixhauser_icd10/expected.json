@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-01T18:10:21.476919Z",
+  "_captured_run_id": "r_ead98fe3da5b4f3cb6694111f64219d1",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "The data set WORK.ELX_GROUPS has 8 observations and 59 variables.",
+    "PROC PRINT completed: 8 observations printed, 10 variables"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

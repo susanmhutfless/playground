@@ -1,0 +1,711 @@
+                                                   The Jenner System               18:10 Tuesday, December 1, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                        Data Set Name        SYNTH.CARRIER_SAMPLE_1A    Observations          14
+                        Member Type          DATA                       Variables             14
+                        Engine               PARQUET                    Indexes               0
+                        Created              12/01/2026 18:10:11        Deleted Observations  0
+                        Last Modified        12/01/2026 18:10:11        Compressed            NO
+                        Protection                                      Sorted                NO
+                        Data Set Type
+                        Label
+                        Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+                                    Filename           ././carrier_sample_1a.parquet
+                                    Release Created    1.5.132
+                                    Host Created       LINUX
+                                    Inode Number       9373126
+                                    Access Permission  rw-r--r--
+                                    File Size (bytes)  10454
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                               #    Variable           Type    Len    Format    Informat
+
+                              13    clm_from_dt        Num       8    DATE9.    YYMMDD10.
+                               2    clm_id             Char      8
+                              14    clm_thru_dt        Num       8    DATE9.    YYMMDD10.
+                               1    desynpuf_id        Char      5
+                               3    icd9_dgns_cd_1     Char      5
+                               4    icd9_dgns_cd_2     Char      5
+                               5    icd9_dgns_cd_3     Char      5
+                               6    icd9_dgns_cd_4     Char      5
+                               7    icd9_dgns_cd_5     Char      5
+                               8    icd9_dgns_cd_6     Char      5
+                               9    icd9_dgns_cd_7     Char      5
+                              10    icd9_dgns_cd_8     Char      5
+                              11    icd9_dgns_cd_9     Char      5
+                              12    icd9_dgns_cd_10    Char      5
+
+                                                   The Jenner System               18:10 Tuesday, December 1, 2026     2
+
+                                                                                         icd9_
+                          icd9_  icd9_  icd9_  icd9_  icd9_  icd9_  icd9_  icd9_  icd9_  dgns_
+        desynpuf_  clm_   dgns_  dgns_  dgns_  dgns_  dgns_  dgns_  dgns_  dgns_  dgns_   cd_        clm_       clm_
+   Obs     id      id     cd_1   cd_2   cd_3   cd_4   cd_5   cd_6   cd_7   cd_8   cd_9    10      from_dt    thru_dt
+
+     1    P006A    CA000  V7231  4280   V7231                                                   21JUL2008  21JUL2008
+     2    P004A    CA001  5569   4019   4280                                                    14FEB2008  14FEB2008
+     3    P002A    CA002         4280   5569                                                    21NOV2008  21NOV2008
+     4    P001A    CA003  V7231  5560                                                           10MAR2010  10MAR2010
+     5    P003A    CA004         V7231                                                          19OCT2008  19OCT2008
+     6    P001A    CA005         25000  78900                                                   16APR2010  16APR2010
+     7    P006A    CA006  5569   5560   25000                                                   26APR2009  26APR2009
+     8    P008A    CA007  4019   25000  78900                                                   03OCT2009  03OCT2009
+     9    P007A    CA008                                                                        03NOV2008  03NOV2008
+    10    P006A    CA009                5551                                                    12DEC2009  12DEC2009
+    11    P005A    CA010  5560                                                                  22DEC2009  22DEC2009
+    12    P008A    CA011         78900  4280                                                    13DEC2009  13DEC2009
+    13    P002A    CA012         5569   78900                                                   07JAN2009  07JAN2009
+    14    P002A    CA013  5559                                                                  13AUG2008  13AUG2008
+
+                                                   The Jenner System               18:10 Tuesday, December 1, 2026     3
+
+                                                  The MEANS Procedure
+
+                                                 Variable       N Miss
+                                                 ---------------------
+                                                 clm_from_dt         0
+                                                 clm_thru_dt         0
+                                                 ---------------------
+
+                                                   The Jenner System               18:10 Tuesday, December 1, 2026     4
+
+                                                   The FREQ Procedure
+
+                                                                Cumulative    Cumulative
+                               year    Frequency     Percent     Frequency      Percent
+                               ---------------------------------------------------------
+                               2008          19       43.18            19        43.18
+                               2009          16       36.36            35        79.55
+                               2010           9       20.45            44       100.00
+                                                   The Jenner System               18:10 Tuesday, December 1, 2026     5
+
+                                                   The FREQ Procedure
+
+                                                                     Cumulative    Cumulative
+                          icd9_dgns_cd_1    Frequency     Percent     Frequency      Percent
+                          -------------------------------------------------------------------
+                          5559                     5       20.83             5        20.83
+                          V7231                    4       16.67             9        37.50
+                          5560                     3       12.50            12        50.00
+                          5569                     3       12.50            15        62.50
+                          78900                    3       12.50            18        75.00
+                          4280                     2        8.33            20        83.33
+                          25000                    1        4.17            21        87.50
+                          4019                     1        4.17            22        91.67
+                          5550                     1        4.17            23        95.83
+                          5551                     1        4.17            24       100.00
+
+                                                 Frequency Missing = 20
+
+                                                                      Cumulative    Cumulative
+                          icd10_dgns_cd_1    Frequency     Percent     Frequency      Percent
+                          --------------------------------------------------------------------
+                          K500                      1       50.00             1        50.00
+                          K510                      1       50.00             2       100.00
+
+                                                 Frequency Missing = 42
+                                                   The Jenner System               18:10 Tuesday, December 1, 2026     6
+
+                                                                                     bene_
+                                                                           bene_     sex_
+                                    desynpuf_        bene_        bene_    race_    ident_
+                             Obs       id         birth_dt     death_dt      cd       cd
+
+                              4       P004A      15APR1949    15JUN2010      1         2
+
+                                                   The Jenner System               18:10 Tuesday, December 1, 2026     7
+
+                                                                             bene_
+                                                                   bene_     sex_
+                            desynpuf_        bene_        bene_    race_    ident_
+                     Obs       id         birth_dt     death_dt      cd       cd      covstart2008
+
+                      4       P004A      15APR1949    15JUN2010      1         2        01JAN2008
+
+                                                   The Jenner System               18:10 Tuesday, December 1, 2026     8
+
+                                                                        bene_
+                                                              bene_     sex_
+                       desynpuf_        bene_        bene_    race_    ident_
+                Obs       id         birth_dt     death_dt      cd       cd       covstart       covend
+
+                 4       P004A      15APR1949    15JUN2010      1         2      01JAN2008    15JUN2010
+                 9       P009A      15SEP1964    15JUN2010      3         1      01JAN2009    15JUN2010
+
+                                                   The Jenner System               18:10 Tuesday, December 1, 2026     9
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        WORK.NDC               Observations          8
+                          Member Type          DATA                   Variables             4
+                          Engine               PARQUET                Indexes               0
+                          Created              12/01/2026 18:10:11    Deleted Observations  0
+                          Last Modified        12/01/2026 18:10:11    Compressed            NO
+                          Protection                                  Sorted                NO
+                          Data Set Type
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                           Engine/Host Dependent Information
+
+ Filename           /tmp/work/r_d7e5e79d95224575b731f00b2c1b54d5/work/32f4e7f3-8610-4485-a8c9-2e99625f6310/ndc.parquet
+ Release Created    1.5.132
+ Host Created       LINUX
+ Inode Number       9373164
+ Access Permission  rw-r--r--
+ File Size (bytes)  3803
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                         #    Variable              Type    Len
+
+                                         4    ndc                   Num       8
+                                         1    nonproprietaryname    Char     40
+                                         3    pharm_classes         Char    100
+                                         2    proprietaryname       Char     40
+
+                                                   The Jenner System               18:10 Tuesday, December 1, 2026    10
+
+                                                   The FREQ Procedure
+
+                                                                                Cumulative    Cumulative
+                pharm_classes                          Frequency     Percent     Frequency      Percent
+                ----------------------------------------------------------------------------------------
+                MACROLIDE ANTIBACTERIAL [EPC],MYCIN           1      100.00             1       100.00
+                                                   The Jenner System               18:10 Tuesday, December 1, 2026    11
+
+                                                   The FREQ Procedure
+
+                                                                   Cumulative    Cumulative
+                             drug_5asa    Frequency     Percent     Frequency      Percent
+                             --------------------------------------------------------------
+                                     1           4      100.00             4       100.00
+
+                                                 Frequency Missing = 16
+
+                                                                     Cumulative    Cumulative
+                           drug_steroids    Frequency     Percent     Frequency      Percent
+                           ------------------------------------------------------------------
+                                       1           1      100.00             1       100.00
+
+                                                 Frequency Missing = 19
+
+                                                                  Cumulative    Cumulative
+                             drug_MTX    Frequency     Percent     Frequency      Percent
+                             -------------------------------------------------------------
+                                    1           4      100.00             4       100.00
+
+                                                 Frequency Missing = 16
+
+                                                                        Cumulative    Cumulative
+                       drug_immunomodulator    Frequency     Percent     Frequency      Percent
+                       -------------------------------------------------------------------------
+                                          1           9      100.00             9       100.00
+
+                                                 Frequency Missing = 11
+
+                                                                  Cumulative    Cumulative
+                             drug_AZA    Frequency     Percent     Frequency      Percent
+                             -------------------------------------------------------------
+                                    1           5      100.00             5       100.00
+
+                                                 Frequency Missing = 15
+
+                                                                  Cumulative    Cumulative
+                             drug_6mp    Frequency     Percent     Frequency      Percent
+                             -------------------------------------------------------------
+
+                                                 Frequency Missing = 20
+
+                                                                    Cumulative    Cumulative
+                            drug_inflix    Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                                      1           5      100.00             5       100.00
+
+                                                 Frequency Missing = 15
+
+                                                                    Cumulative    Cumulative
+                           drug_antiTNF    Frequency     Percent     Frequency      Percent
+                           -----------------------------------------------------------------
+                                      1           6      100.00             6       100.00
+
+                                                 Frequency Missing = 14
+
+                                                                     Cumulative    Cumulative
+                           drug_biologic    Frequency     Percent     Frequency      Percent
+                           ------------------------------------------------------------------
+                                       1           6      100.00             6       100.00
+
+                                                 Frequency Missing = 14
+
+                                                                  Cumulative    Cumulative
+                             drug_ada    Frequency     Percent     Frequency      Percent
+                             -------------------------------------------------------------
+                                    1           1      100.00             1       100.00
+
+                                                 Frequency Missing = 19
+
+                                                                   Cumulative    Cumulative
+                             drug_cert    Frequency     Percent     Frequency      Percent
+                             --------------------------------------------------------------
+
+                                                 Frequency Missing = 20
+
+                                                                   Cumulative    Cumulative
+                            drug_natal    Frequency     Percent     Frequency      Percent
+                            ---------------------------------------------------------------
+
+                                                 Frequency Missing = 20
+
+                                                                  Cumulative    Cumulative
+                             drug_ust    Frequency     Percent     Frequency      Percent
+                             -------------------------------------------------------------
+
+                                                 Frequency Missing = 20
+
+                                                                   Cumulative    Cumulative
+                             drug_vedo    Frequency     Percent     Frequency      Percent
+                             --------------------------------------------------------------
+
+                                                 Frequency Missing = 20
+                                                   The Jenner System               18:10 Tuesday, December 1, 2026    12
+
+                                                   The FREQ Procedure
+
+                                          Number of Crohns encounters in ICD-9
+
+                                                                   Cumulative    Cumulative
+                             cd9_count    Frequency     Percent     Frequency      Percent
+                             --------------------------------------------------------------
+                                     1           3       37.50             3        37.50
+                                     2           4       50.00             7        87.50
+                                     4           1       12.50             8       100.00
+                                                   The Jenner System               18:10 Tuesday, December 1, 2026    13
+
+                                                   The FREQ Procedure
+
+                                    Number of ulcerative colitis encounters in Icd-9
+
+                                                                   Cumulative    Cumulative
+                             uc9_count    Frequency     Percent     Frequency      Percent
+                             --------------------------------------------------------------
+                                     1           5       55.56             5        55.56
+                                     2           2       22.22             7        77.78
+                                     3           2       22.22             9       100.00
+                                                   The Jenner System               18:10 Tuesday, December 1, 2026    14
+
+                                                   The FREQ Procedure
+
+                               Number of inflammatory bowel disease encounters in Icd-9
+
+                                                                   Cumulative    Cumulative
+                            ibd9_count    Frequency     Percent     Frequency      Percent
+                            ---------------------------------------------------------------
+                                     1           1       11.11             1        11.11
+                                     2           2       22.22             3        33.33
+                                     3           2       22.22             5        55.56
+                                     4           2       22.22             7        77.78
+                                     5           2       22.22             9       100.00
+                                                   The Jenner System               18:10 Tuesday, December 1, 2026    15
+
+                                                   The FREQ Procedure
+
+                                         Number of Crohns encounters in ICD-10
+
+                                                                   Cumulative    Cumulative
+                            cd10_count    Frequency     Percent     Frequency      Percent
+                            ---------------------------------------------------------------
+                                     1           3       60.00             3        60.00
+                                     2           2       40.00             5       100.00
+                                                   The Jenner System               18:10 Tuesday, December 1, 2026    16
+
+                                                   The FREQ Procedure
+
+                                   Number of ulcerative colitis encounters in Icd-10
+
+                                                                   Cumulative    Cumulative
+                            uc10_count    Frequency     Percent     Frequency      Percent
+                            ---------------------------------------------------------------
+                                     1           1       25.00             1        25.00
+                                     2           3       75.00             4       100.00
+                                                   The Jenner System               18:10 Tuesday, December 1, 2026    17
+
+                                                   The FREQ Procedure
+
+                               Number of inflammatory bowel disease encounters in Icd-10
+
+                                                                    Cumulative    Cumulative
+                            ibd10_count    Frequency     Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                                      1           3       42.86             3        42.86
+                                      2           3       42.86             6        85.71
+                                      4           1       14.29             7       100.00
+                                                   The Jenner System               18:10 Tuesday, December 1, 2026    18
+
+                                           bene_
+                                 bene_     sex_                                              cd9_
+       desynpuf_        bene_    race_    ident_                              cd9_date_      age_      cd9_    uc9_date_
+Obs       id         birth_dt      cd       cd       covstart       covend      first       first     count      first
+
+ 1       P001A      15JAN1940      1         1      01JAN2008    31DEC2010    05MAR2008    68.1369      1      10MAR2010
+ 2       P002A      15FEB1943      2         2      01JAN2008    31DEC2010    13AUG2008    65.4921      1              .
+ 3       P003A      15MAR1946      3         1      01JAN2008    31DEC2010            .      .          0      08NOV2008
+ 4       P004A      15APR1949      1         2      01JAN2008    15JUN2010            .      .          4      14FEB2008
+ 5       P005A      15MAY1952      2         1      01JAN2008    31DEC2010            .      .          2              .
+ 6       P006A      15JUN1955      3         2      01JAN2008    31DEC2010            .      .          2              .
+ 7       P007A      15JUL1958      1         1      01JAN2008    31DEC2010            .      .          2      01APR2008
+ 8       P008A      15AUG1961      2         2      01JAN2008    31DEC2010            .      .          2              .
+ 9       P009A      15SEP1964      3         1      01JAN2009    15JUN2010    19OCT2009    45.0924      1      26AUG2010
+
+
+         uc9_                  ibd9_     ibd9_                  cd10_     cd10_                  uc10_     uc10_
+         age_      uc9_        date_      age_     ibd9_        date_      age_     cd10_        date_      age_
+Obs     first     count        first     first     count        first     first     count        first     first
+
+ 1     70.1492      1              .      .          2              .      .          2              .      .
+ 2       .          3              .      .          4      05OCT2008    65.6372      1              .      .
+ 3     62.6530      1      08NOV2008    62.6530      1              .      .          0              .      .
+ 4     58.8337      1              .      .          5              .      .          0              .      .
+ 5       .          2              .      .          3              .      .          0              .      .
+ 6       .          3              .      .          5      26APR2009    53.8645      1              .      .
+ 7     49.7139      1              .      .          3              .      .          0              .      .
+ 8       .          2              .      .          4              .      .          2      03OCT2009    48.1342
+ 9     45.9439      1              .      .          2      03NOV2009    45.1335      1              .      .
+
+
+                   ibd10_     ibd10_
+       uc10_        date_      age_     ibd10_      cd9_     cd10_
+Obs    count        first     first      count      prop      prop
+
+ 1       2              .      .           4      0.50000     0.5
+ 2       0      05OCT2008    65.6372       1      0.25000     1.0
+ 3       2              .      .           2      0.00000     0.0
+ 4       2              .      .           2      0.80000     0.0
+ 5       0              .      .           0      0.66667      .
+ 6       0      26APR2009    53.8645       1      0.40000     1.0
+ 7       0              .      .           0      0.66667      .
+ 8       1              .      .           2      0.50000     1.0
+ 9       0      03NOV2009    45.1335       1      0.50000     1.0
+
+                                                   The Jenner System               18:10 Tuesday, December 1, 2026    19
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        WORK.CDUC              Observations          9
+                          Member Type          DATA                   Variables             26
+                          Engine               PARQUET                Indexes               0
+                          Created              12/01/2026 18:10:11    Deleted Observations  0
+                          Last Modified        12/01/2026 18:10:11    Compressed            NO
+                          Protection                                  Sorted                NO
+                          Data Set Type
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+ Filename           /tmp/work/r_d7e5e79d95224575b731f00b2c1b54d5/work/32f4e7f3-8610-4485-a8c9-2e99625f6310/cduc.parquet
+ Release Created    1.5.132
+ Host Created       LINUX
+ Inode Number       9373204
+ Access Permission  rw-r--r--
+ File Size (bytes)  18741
+
+
+                                       Alphabetic List of Variables and Attributes
+
+ #    Variable             Type    Len    Format    Informat     Label
+
+ 2    bene_birth_dt        Num       8    DATE9.    YYMMDD10.
+ 3    bene_race_cd         Num       8
+ 4    bene_sex_ident_cd    Num       8
+17    cd10_age_first       Num       8                           Age of first CD diagnosis in ICD-10
+18    cd10_count           Num       8                           Number of Crohns encounters in ICD-10
+16    cd10_date_first      Num       8    DATE9.                 Date of first CD diagnosis in ICD-10
+26    cd10_prop            Num       8                           Proportion of ICD-10 counter that were Crohn encounters
+ 8    cd9_age_first        Num       8                           Age of first CD diagnosis in ICD-9
+ 9    cd9_count            Num       8                           Number of Crohns encounters in ICD-9
+ 7    cd9_date_first       Num       8    DATE9.                 Date of first CD diagnosis in ICD-9
+25    cd9_prop             Num       8                           Proportion of ICD-9 counter that were Crohn encounters
+ 6    covend               Num       8    DATE9.                 end of medicare coverage
+ 5    covstart             Num       8    DATE9.                 beginning of medicare coverage
+ 1    desynpuf_id          Char      5
+23    ibd10_age_first      Num       8                           Age of first ibd diagnosis in Icd-10
+24    ibd10_count          Num       8                           Number of IBD encounters (CD or UC) in icd-10
+22    ibd10_date_first     Num       8    DATE9.                 Date of first ibd diagnosis in Icd-10
+14    ibd9_age_first       Num       8                           Age of first ibd diagnosis in Icd-9
+15    ibd9_count           Num       8                           Number of IBD encounters (CD or UC) in icd-9
+13    ibd9_date_first      Num       8    DATE9.                 Date of first ibd diagnosis in Icd-9
+20    uc10_age_first       Num       8                           Age of first uc diagnosis in Icd-10
+21    uc10_count           Num       8                           Number of ulcerative colitis encounters in Icd-10
+19    uc10_date_first      Num       8    DATE9.                 Date of first uc diagnosis in Icd-10
+11    uc9_age_first        Num       8                           Age of first uc diagnosis in Icd-9
+12    uc9_count            Num       8                           Number of ulcerative colitis encounters in Icd-9
+10    uc9_date_first       Num       8    DATE9.                 Date of first uc diagnosis in Icd-9
+
+                                                   The Jenner System               18:10 Tuesday, December 1, 2026    20
+
+                                                  The MEANS Procedure
+
+       Variable          Label                                                    N           Mean         Median
+       ----------------------------------------------------------------------------------------------------------
+       cd9_date_first    Date of first CD diagnosis in ICD-9                      3  17847.3333333  17757.0000000
+       cd9_age_first     Age of first CD diagnosis in ICD-9                       3     59.5738079     65.4921287
+       cd9_count         Number of Crohns encounters in ICD-9                     9      1.6666667      2.0000000
+       cd9_prop          Proportion of ICD-9 counter that were Crohn encounters   9      0.4759259      0.5000000
+       uc9_date_first    Date of first uc diagnosis in Icd-9                      5  17974.8000000  17844.0000000
+       uc9_age_first     Age of first uc diagnosis in Icd-9                       5     57.4587269     58.8336756
+       uc9_count         Number of ulcerative colitis encounters in Icd-9         9      1.6666667      1.0000000
+       cd10_date_first   Date of first CD diagnosis in ICD-10                     3  18009.0000000  18013.0000000
+       cd10_age_first    Age of first CD diagnosis in ICD-10                      3     54.8783938     53.8644764
+       cd10_count        Number of Crohns encounters in ICD-10                    9      0.7777778      1.0000000
+       cd10_prop         Proportion of ICD-10 counter that were Crohn encounters  7      0.6428571      1.0000000
+       uc10_date_first   Date of first uc diagnosis in Icd-10                     1  18173.0000000  18173.0000000
+       uc10_age_first    Age of first uc diagnosis in Icd-10                      1     48.1341547     48.1341547
+       uc10_count        Number of ulcerative colitis encounters in Icd-10        9      0.7777778      0.0000000
+       ibd9_date_first   Date of first ibd diagnosis in Icd-9                     1  17844.0000000  17844.0000000
+       ibd9_age_first    Age of first ibd diagnosis in Icd-9                      1     62.6529774     62.6529774
+       ibd9_count        Number of IBD encounters (CD or UC) in icd-9             9      3.2222222      3.0000000
+       ibd10_date_first  Date of first ibd diagnosis in Icd-10                    3  18009.0000000  18013.0000000
+       ibd10_age_first   Age of first ibd diagnosis in Icd-10                     3     54.8783938     53.8644764
+       ibd10_count       Number of IBD encounters (CD or UC) in icd-10            9      1.4444444      1.0000000
+       ----------------------------------------------------------------------------------------------------------
+
+ Variable          Label                                                        25th Pctl      75th Pctl        Minimum
+ ----------------------------------------------------------------------------------------------------------------------
+ cd9_date_first    Date of first CD diagnosis in ICD-9                      17596.0000000  18189.0000000  17596.0000000
+ cd9_age_first     Age of first CD diagnosis in ICD-9                          45.0924025     68.1368925     45.0924025
+ cd9_count         Number of Crohns encounters in ICD-9                         1.0000000      2.0000000      0.0000000
+ cd9_prop          Proportion of ICD-9 counter that were Crohn encounters       0.4000000      0.6666667      0.0000000
+ uc9_date_first    Date of first uc diagnosis in Icd-9                      17623.0000000  18331.0000000  17576.0000000
+ uc9_age_first     Age of first uc diagnosis in Icd-9                          49.7138946     62.6529774     45.9438741
+ uc9_count         Number of ulcerative colitis encounters in Icd-9             1.0000000      2.0000000      1.0000000
+ cd10_date_first   Date of first CD diagnosis in ICD-10                     17810.0000000  18204.0000000  17810.0000000
+ cd10_age_first    Age of first CD diagnosis in ICD-10                         45.1334702     65.6372348     45.1334702
+ cd10_count        Number of Crohns encounters in ICD-10                        0.0000000      1.0000000      0.0000000
+ cd10_prop         Proportion of ICD-10 counter that were Crohn encounters      0.0000000      1.0000000      0.0000000
+ uc10_date_first   Date of first uc diagnosis in Icd-10                     18173.0000000  18173.0000000  18173.0000000
+ uc10_age_first    Age of first uc diagnosis in Icd-10                         48.1341547     48.1341547     48.1341547
+ uc10_count        Number of ulcerative colitis encounters in Icd-10            0.0000000      2.0000000      0.0000000
+ ibd9_date_first   Date of first ibd diagnosis in Icd-9                     17844.0000000  17844.0000000  17844.0000000
+ ibd9_age_first    Age of first ibd diagnosis in Icd-9                         62.6529774     62.6529774     62.6529774
+ ibd9_count        Number of IBD encounters (CD or UC) in icd-9                 2.0000000      4.0000000      1.0000000
+ ibd10_date_first  Date of first ibd diagnosis in Icd-10                    17810.0000000  18204.0000000  17810.0000000
+ ibd10_age_first   Age of first ibd diagnosis in Icd-10                        45.1334702     65.6372348     45.1334702
+ ibd10_count       Number of IBD encounters (CD or UC) in icd-10                1.0000000      2.0000000      0.0000000
+ ----------------------------------------------------------------------------------------------------------------------
+
+                Variable          Label                                                          Maximum
+                ----------------------------------------------------------------------------------------
+                cd9_date_first    Date of first CD diagnosis in ICD-9                      18189.0000000
+                cd9_age_first     Age of first CD diagnosis in ICD-9                          68.1368925
+                cd9_count         Number of Crohns encounters in ICD-9                         4.0000000
+                cd9_prop          Proportion of ICD-9 counter that were Crohn encounters       0.8000000
+                uc9_date_first    Date of first uc diagnosis in Icd-9                      18500.0000000
+                uc9_age_first     Age of first uc diagnosis in Icd-9                          70.1492129
+                uc9_count         Number of ulcerative colitis encounters in Icd-9             3.0000000
+                cd10_date_first   Date of first CD diagnosis in ICD-10                     18204.0000000
+                cd10_age_first    Age of first CD diagnosis in ICD-10                         65.6372348
+                cd10_count        Number of Crohns encounters in ICD-10                        2.0000000
+                cd10_prop         Proportion of ICD-10 counter that were Crohn encounters      1.0000000
+                uc10_date_first   Date of first uc diagnosis in Icd-10                     18173.0000000
+                uc10_age_first    Age of first uc diagnosis in Icd-10                         48.1341547
+                uc10_count        Number of ulcerative colitis encounters in Icd-10            2.0000000
+                ibd9_date_first   Date of first ibd diagnosis in Icd-9                     17844.0000000
+                ibd9_age_first    Age of first ibd diagnosis in Icd-9                         62.6529774
+                ibd9_count        Number of IBD encounters (CD or UC) in icd-9                 5.0000000
+                ibd10_date_first  Date of first ibd diagnosis in Icd-10                    18204.0000000
+                ibd10_age_first   Age of first ibd diagnosis in Icd-10                        65.6372348
+                ibd10_count       Number of IBD encounters (CD or UC) in icd-10                4.0000000
+                ----------------------------------------------------------------------------------------
+
+                                                   The Jenner System               18:10 Tuesday, December 1, 2026    21
+
+                                                   The FREQ Procedure
+
+                                         Number of biologic prescription fills
+
+                                                                        Cumulative    Cumulative
+                        drug_biologic_count    Frequency     Percent     Frequency      Percent
+                        ------------------------------------------------------------------------
+                                          1           3       75.00             3        75.00
+                                          3           1       25.00             4       100.00
+                                                   The Jenner System               18:10 Tuesday, December 1, 2026    22
+
+                                                   The FREQ Procedure
+
+                                     Number of immunomodulator prescription fills
+
+                                                                           Cumulative    Cumulative
+                    drug_immunomodulator_count    Frequency     Percent     Frequency      Percent
+                    -------------------------------------------------------------------------------
+                                             2           3       75.00             3        75.00
+                                             3           1       25.00             4       100.00
+                                                   The Jenner System               18:10 Tuesday, December 1, 2026    23
+
+                                                   The FREQ Procedure
+
+                                         Number of steroids prescription fills
+
+                                                                        Cumulative    Cumulative
+                        drug_steroids_count    Frequency     Percent     Frequency      Percent
+                        ------------------------------------------------------------------------
+                                          1           1      100.00             1       100.00
+                                                   The Jenner System               18:10 Tuesday, December 1, 2026    24
+
+                                                   The FREQ Procedure
+
+                                           Number of 5asa prescription fills
+
+                                                                      Cumulative    Cumulative
+                          drug_5asa_count    Frequency     Percent     Frequency      Percent
+                          --------------------------------------------------------------------
+                                        1           1       50.00             1        50.00
+                                        3           1       50.00             2       100.00
+Herrinton2007 (PMID:17219403 );        *= 1 ICD-9 555.x;        *United States        Validation years: 1999-2001        Inpatient or outpatient        No minimum follow-up        No age restriction        PPV 18-67% 25
+                                                                                   18:10 Tuesday, December 1, 2026
+
+                                                  The MEANS Procedure
+
+       Variable          Label                                                    N           Mean         Median
+       ----------------------------------------------------------------------------------------------------------
+       age_cd_dx                                                                  3     59.5738079     65.4921287
+       cd9_date_first    Date of first CD diagnosis in ICD-9                      3  17847.3333333  17757.0000000
+       cd9_age_first     Age of first CD diagnosis in ICD-9                       3     59.5738079     65.4921287
+       cd9_count         Number of Crohns encounters in ICD-9                     3      1.0000000      1.0000000
+       cd9_prop          Proportion of ICD-9 counter that were Crohn encounters   3      0.4166667      0.5000000
+       uc9_date_first    Date of first uc diagnosis in Icd-9                      2  18415.5000000  18415.5000000
+       uc9_age_first     Age of first uc diagnosis in Icd-9                       2     58.0465435     58.0465435
+       uc9_count         Number of ulcerative colitis encounters in Icd-9         3      1.6666667      1.0000000
+       cd10_date_first   Date of first CD diagnosis in ICD-10                     2  18007.0000000  18007.0000000
+       cd10_age_first    Age of first CD diagnosis in ICD-10                      2     55.3853525     55.3853525
+       cd10_count        Number of Crohns encounters in ICD-10                    3      1.3333333      1.0000000
+       cd10_prop         Proportion of ICD-10 counter that were Crohn encounters  3      0.8333333      1.0000000
+       uc10_date_first   Date of first uc diagnosis in Icd-10                     0              .              .
+       uc10_age_first    Age of first uc diagnosis in Icd-10                      0              .              .
+       uc10_count        Number of ulcerative colitis encounters in Icd-10        3      0.6666667      0.0000000
+       ibd9_date_first   Date of first ibd diagnosis in Icd-9                     0              .              .
+       ibd9_age_first    Age of first ibd diagnosis in Icd-9                      0              .              .
+       ibd9_count        Number of IBD encounters (CD or UC) in icd-9             3      2.6666667      2.0000000
+       ibd10_date_first  Date of first ibd diagnosis in Icd-10                    2  18007.0000000  18007.0000000
+       ibd10_age_first   Age of first ibd diagnosis in Icd-10                     2     55.3853525     55.3853525
+       ibd10_count       Number of IBD encounters (CD or UC) in icd-10            3      2.0000000      1.0000000
+       cd_fup            time between cd diagnosis and end of follow-up           3    713.3333333    870.0000000
+       ----------------------------------------------------------------------------------------------------------
+
+        Variable          Label                                                          Minimum        Maximum
+        -------------------------------------------------------------------------------------------------------
+        age_cd_dx                                                                     45.0924025     68.1368925
+        cd9_date_first    Date of first CD diagnosis in ICD-9                      17596.0000000  18189.0000000
+        cd9_age_first     Age of first CD diagnosis in ICD-9                          45.0924025     68.1368925
+        cd9_count         Number of Crohns encounters in ICD-9                         1.0000000      1.0000000
+        cd9_prop          Proportion of ICD-9 counter that were Crohn encounters       0.2500000      0.5000000
+        uc9_date_first    Date of first uc diagnosis in Icd-9                      18331.0000000  18500.0000000
+        uc9_age_first     Age of first uc diagnosis in Icd-9                          45.9438741     70.1492129
+        uc9_count         Number of ulcerative colitis encounters in Icd-9             1.0000000      3.0000000
+        cd10_date_first   Date of first CD diagnosis in ICD-10                     17810.0000000  18204.0000000
+        cd10_age_first    Age of first CD diagnosis in ICD-10                         45.1334702     65.6372348
+        cd10_count        Number of Crohns encounters in ICD-10                        1.0000000      2.0000000
+        cd10_prop         Proportion of ICD-10 counter that were Crohn encounters      0.5000000      1.0000000
+        uc10_date_first   Date of first uc diagnosis in Icd-10                                 .              .
+        uc10_age_first    Age of first uc diagnosis in Icd-10                                  .              .
+        uc10_count        Number of ulcerative colitis encounters in Icd-10            0.0000000      2.0000000
+        ibd9_date_first   Date of first ibd diagnosis in Icd-9                                 .              .
+        ibd9_age_first    Age of first ibd diagnosis in Icd-9                                  .              .
+        ibd9_count        Number of IBD encounters (CD or UC) in icd-9                 2.0000000      4.0000000
+        ibd10_date_first  Date of first ibd diagnosis in Icd-10                    17810.0000000  18204.0000000
+        ibd10_age_first   Age of first ibd diagnosis in Icd-10                        45.1334702     65.6372348
+        ibd10_count       Number of IBD encounters (CD or UC) in icd-10                1.0000000      4.0000000
+        cd_fup            time between cd diagnosis and end of follow-up             239.0000000   1031.0000000
+        -------------------------------------------------------------------------------------------------------
+
+Herrinton2007 (PMID:17219403 );        *= 1 ICD-9 555.x;        *United States        Validation years: 1999-2001        Inpatient or outpatient        No minimum follow-up        No age restriction        PPV 18-67% 26
+                                                                                   18:10 Tuesday, December 1, 2026
+
+                                                   The FREQ Procedure
+
+                                                                       Cumulative    Cumulative
+                         bene_sex_ident_cd    Frequency     Percent     Frequency      Percent
+                         ----------------------------------------------------------------------
+                                         1           2       66.67             2        66.67
+                                         2           1       33.33             3       100.00
+
+                                                                    Cumulative    Cumulative
+                           bene_race_cd    Frequency     Percent     Frequency      Percent
+                           -----------------------------------------------------------------
+                                      1           1       33.33             1        33.33
+                                      2           1       33.33             2        66.67
+                                      3           1       33.33             3       100.00
+
+                                       Date of first biologic prescription fill
+
+                                                                          Cumulative    Cumulative
+                     drug_biologic_date_first    Frequency     Percent     Frequency      Percent
+                     -----------------------------------------------------------------------------
+                     24FEB2009                          1      100.00             1       100.00
+
+                                                 Frequency Missing = 2
+
+                                         Number of biologic prescription fills
+
+                                                                        Cumulative    Cumulative
+                        drug_biologic_count    Frequency     Percent     Frequency      Percent
+                        ------------------------------------------------------------------------
+                                          0           1       33.33             1        33.33
+                                          1           1       33.33             2        66.67
+                                          3           1       33.33             3       100.00
+
+                                    Date of first immunomodulator prescription fill
+
+                                                                              Cumulative    Cumulative
+                  drug_immunomodulator_date_first    Frequency     Percent     Frequency      Percent
+                  ------------------------------------------------------------------------------------
+
+                                                 Frequency Missing = 3
+
+                                     Number of immunomodulator prescription fills
+
+                                                                           Cumulative    Cumulative
+                    drug_immunomodulator_count    Frequency     Percent     Frequency      Percent
+                    -------------------------------------------------------------------------------
+                                             0           2       66.67             2        66.67
+                                             2           1       33.33             3       100.00
+
+                                       Date of first steroids prescription fill
+
+                                                                          Cumulative    Cumulative
+                     drug_steroids_date_first    Frequency     Percent     Frequency      Percent
+                     -----------------------------------------------------------------------------
+
+                                                 Frequency Missing = 3
+
+                                         Number of steroids prescription fills
+
+                                                                        Cumulative    Cumulative
+                        drug_steroids_count    Frequency     Percent     Frequency      Percent
+                        ------------------------------------------------------------------------
+                                          0           3      100.00             3       100.00
+
+                                         Date of first 5asa prescription fill
+
+                                                                        Cumulative    Cumulative
+                       drug_5asa_date_first    Frequency     Percent     Frequency      Percent
+                       -------------------------------------------------------------------------
+
+                                                 Frequency Missing = 3
+
+                                           Number of 5asa prescription fills
+
+                                                                      Cumulative    Cumulative
+                          drug_5asa_count    Frequency     Percent     Frequency      Percent
+                          --------------------------------------------------------------------
+                                        0           3      100.00             3       100.00

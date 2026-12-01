@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_macro_elixhauser_icd10",
+  "source_file": "ercp infections/ercp states/elixhauser_calculation_icd10.sas",
+  "source_blob_sha": "1cf516af2da9ce9334ba9061dc312f278c5db00b",
+  "source_commit": "1ab61d1bdbc42d39376367f74ad7253f607efe9a",
+  "notes": "Elixhauser ICD-10 macro file unchanged; caller from its own example block run on an 8-row mock hospital table, plus PROC PRINT/FREQ of the result."
+}

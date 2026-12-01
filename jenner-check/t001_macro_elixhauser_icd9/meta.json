@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_macro_elixhauser_icd9",
+  "source_file": "ercp infections/ercp states/elixhauser_calculation_icd9.sas",
+  "source_blob_sha": "b234237c64c0764f821e527eac35e285d1470076",
+  "source_commit": "1ab61d1bdbc42d39376367f74ad7253f607efe9a",
+  "notes": "Elixhauser ICD-9-CM macro unchanged; the commented-out example call at the end is replaced by a live call on an 8-row mock diagnosis table, plus PROC PRINT/FREQ of the result."
+}
